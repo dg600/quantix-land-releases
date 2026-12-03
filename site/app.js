@@ -514,6 +514,7 @@
       if (prog) { var h = document.documentElement; prog.style.transform = 'scaleX(' + (sy / Math.max(1, h.scrollHeight - h.clientHeight)) + ')'; }
       var hdr = document.querySelector('header.site');
       if (hdr) hdr.classList.toggle('scrolled', sy > 40);
+      document.body.classList.toggle('scrolled-page', sy > 60);
       if (!reduce) {
         for (var i = 0; i < parallax.length; i++) {
           var p = parallax[i], r = p.el.getBoundingClientRect();
@@ -551,14 +552,11 @@
       ring = document.createElement('div'); ring.className = 'cur-ring';
       ring.innerHTML = '<i class="t t1"></i><i class="t t2"></i><i class="t t3"></i><i class="t t4"></i><span></span>';
       lbl = ring.querySelector('span');
-      coord = document.createElement('div'); coord.className = 'cur-coord';
-      document.body.appendChild(cur); document.body.appendChild(ring); document.body.appendChild(coord); document.body.classList.add('has-cur');
+      document.body.appendChild(cur); document.body.appendChild(ring); document.body.classList.add('has-cur');
       addEventListener('mousemove', function (e) {
         mouse.x = e.clientX; mouse.y = e.clientY;
         cur.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
         pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-        var n = 6.8161 + (0.5 - e.clientY / innerHeight) * 0.02, w = 5.2741 + (0.5 - e.clientX / innerWidth) * 0.03;
-        coord.textContent = 'N ' + n.toFixed(4) + '  W ' + w.toFixed(4);
       }, { passive: true });
       addEventListener('mousedown', function (e) { ring.classList.add('down'); bursts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); });
       addEventListener('mouseup', function () { ring.classList.remove('down'); });
@@ -567,7 +565,6 @@
       (function loop(now) {
         rx += (mouse.x - rx) * 0.18; ry += (mouse.y - ry) * 0.18;
         ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-        coord.style.transform = 'translate3d(' + (rx + 30) + 'px,' + (ry + 26) + 'px,0)';
         tctx.clearRect(0, 0, innerWidth, innerHeight);
         pts = pts.filter(function (p) { return now - p.t < 380; });
         for (var i = 1; i < pts.length; i++) {
@@ -576,12 +573,16 @@
           tctx.shadowColor = 'rgba(142,134,240,.9)'; tctx.shadowBlur = 12 * a;
           tctx.beginPath(); tctx.moveTo(pts[i - 1].x, pts[i - 1].y); tctx.lineTo(pts[i].x, pts[i].y); tctx.stroke();
         }
-        bursts = bursts.filter(function (b) { return now - b.t < 650; });
+        bursts = bursts.filter(function (b) { return now - b.t < 520; });
         bursts.forEach(function (b) {
-          var p = (now - b.t) / 650, r = 8 + p * 70;
-          tctx.shadowBlur = 0; tctx.strokeStyle = 'rgba(195,203,255,' + (1 - p).toFixed(3) + ')'; tctx.lineWidth = 1.5;
+          var p = (now - b.t) / 520, e = 1 - Math.pow(1 - p, 3), r = 6 + e * 46, al = (1 - p) * (1 - p);
+          tctx.shadowColor = 'rgba(107,91,255,.9)'; tctx.shadowBlur = 16 * al;
+          tctx.strokeStyle = 'rgba(160,170,255,' + (al * 0.9).toFixed(3) + ')';
+          tctx.lineWidth = 2.2 * (1 - p) + 0.4;
           tctx.beginPath(); tctx.arc(b.x, b.y, r, 0, Math.PI * 2); tctx.stroke();
-          for (var k = 0; k < 8; k++) { var an = k * Math.PI / 4, d1 = r * .6, d2 = r * .9; tctx.beginPath(); tctx.moveTo(b.x + Math.cos(an) * d1, b.y + Math.sin(an) * d1); tctx.lineTo(b.x + Math.cos(an) * d2, b.y + Math.sin(an) * d2); tctx.stroke(); }
+          tctx.shadowBlur = 0;
+          tctx.strokeStyle = 'rgba(34,211,238,' + (al * 0.55).toFixed(3) + ')'; tctx.lineWidth = 1;
+          tctx.beginPath(); tctx.arc(b.x, b.y, r * 0.62, 0, Math.PI * 2); tctx.stroke();
         });
         requestAnimationFrame(loop);
       })(performance.now());
@@ -702,12 +703,14 @@
     setTimeout(function () { el.remove(); }, D_ + 1500);
   }
 
-  // ---- transition entre les pages
-  var curtain = document.createElement('div'); curtain.className = 'curtain'; curtain.innerHTML = '<div class="cu-grid"></div><div class="cu-scan"></div><div class="cu-logo"><span class="g">Geo</span><span class="q">Quantix</span></div><p class="cu-meta">ACQUISITION · N 06°49′ W 05°16′</p>'; document.body.appendChild(curtain);
+  // ---- transition entre les pages : trait lumineux + fondu
+  var beam = document.createElement('div'); beam.className = 'pbeam'; document.body.appendChild(beam);
   function transitionTo(cb) {
     if (Motion.reduce) { cb(); return; }
-    curtain.classList.remove('off'); curtain.classList.add('on');
-    setTimeout(function () { cb(); curtain.classList.remove('on'); curtain.classList.add('off'); }, 560);
+    beam.classList.remove('run'); void beam.offsetWidth; beam.classList.add('run');
+    app.classList.add('leaving');
+    setTimeout(function () { cb(); app.classList.remove('leaving'); }, 170);
+    setTimeout(function () { beam.classList.remove('run'); }, 900);
   }
 
   // ---------- événements
