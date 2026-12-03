@@ -10,10 +10,10 @@
   var NAV = [
     ['expertises', 'Expertises', [['services', 'Tous nos services', 'Nos 7 domaines de compétences'], ['services/topo', 'Topographie & géomatique', 'Levés, bornage, implantation, SIG'], ['services/stat', 'Statistique appliquée', 'Enquêtes, données, cartographie'], ['services/agro', 'Agronomie intelligente', 'Sols, diagnostic, EIE'], ['formation', 'Formation professionnelle', 'AutoCAD, Covadis, QGIS, terrain']], 'leve-gnss-carnet'],
     ['boutique', 'Boutique', [['boutique', 'Toute la boutique', 'Appareils et terrains'], ['boutique/appareils', 'Appareils topographiques', 'GNSS, stations totales, drones'], ['terrains', 'Terrains sécurisés', 'Parcelles bornées, ACD ou TF'], ['services/equip', 'Location de matériel', 'Avec ou sans opérateur'], ['panier', 'Mon panier', 'Finaliser ma commande']], 'gnss-base'],
-    ['logiciels', 'Quantix Land', [['logiciels', 'Le logiciel', 'Gestion foncière et lotissements'], ['/telechargement', 'Télécharger Quantix Land', 'Windows et Mac · version 2026 (2.0.1)'], ['test-quantix-land', 'Présentation · janvier 2027', 'Inscription en ligne, à Abidjan'], ['contact', 'Logiciel sur mesure', 'Applications web et mobiles']], 'drone-lotissement'],
+    ['logiciels', 'Logiciels', [['logiciels', 'Quantix Land', 'Gestion foncière et lotissements'], ['/telechargement', 'Télécharger Quantix Land', 'Windows et Mac · version 2026'], ['test-quantix-land', 'Présentation · janvier 2027', 'Inscription en ligne, à Abidjan'], ['quantix-ia', 'Quantix IA · bientôt', 'L’intelligence artificielle du foncier ivoirien'], ['contact', 'Logiciel sur mesure', 'Applications web et mobiles']], 'drone-lotissement'],
     ['entreprise', 'L’entreprise', [['a-propos', 'À propos', 'Notre histoire et nos valeurs'], ['equipe', 'Notre équipe', 'Les femmes et les hommes de GeoQuantix'], ['actualites', 'Actualités', 'Nouveautés et minute du géomètre'], ['references', 'Références', 'Ils nous ont fait confiance'], ['galerie', 'Galerie', 'Nos chantiers en images'], ['candidature', 'Candidature spontanée', 'Rejoignez-nous']], 'equipe-plage'],
     ['contact', 'Contact']];
-  var PARENT = { services: 'expertises', formation: 'expertises', produit: 'boutique', panier: 'boutique', terrains: 'boutique', 'test-quantix-land': 'logiciels', actualites: 'entreprise', 'a-propos': 'entreprise', equipe: 'entreprise', references: 'entreprise', galerie: 'entreprise', candidature: 'entreprise' };
+  var PARENT = { services: 'expertises', formation: 'expertises', produit: 'boutique', panier: 'boutique', terrains: 'boutique', 'test-quantix-land': 'logiciels', 'quantix-ia': 'logiciels', actualites: 'entreprise', 'a-propos': 'entreprise', equipe: 'entreprise', references: 'entreprise', galerie: 'entreprise', candidature: 'entreprise' };
   var NCAT = { entreprise: 'Entreprise', produits: 'Produits', minute: 'La minute du géomètre' };
   var CATL = { appareils: 'Appareil topographique', terrains: 'Terrain' };
   var POINTS = { appareils: ["Neuf ou d'occasion garanti", 'Mise en main incluse', 'Service après-vente et suivi par numéro de série', 'Location possible sur demande'],
@@ -79,6 +79,18 @@
         : '<div class="logo-tile name"><strong>' + esc(l.nom) + '</strong>' + (l.detail ? '<small>' + esc(l.detail) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
   }
+  var IA_SVG = '<svg class="float ia-art" width="100%" viewBox="0 0 360 300" style="max-width:420px" role="img" aria-label="Quantix IA, réseau neuronal sur une parcelle">' +
+    '<defs><linearGradient id="iag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B5BFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>' +
+    '<radialGradient id="iah" cx="50%" cy="42%" r="54%"><stop offset="0" stop-color="#6B5BFF" stop-opacity=".55"/><stop offset="1" stop-color="#6B5BFF" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle cx="180" cy="132" r="128" fill="url(#iah)"/>' +
+    '<g fill="none" stroke="#C3CBFF" stroke-opacity=".30" stroke-width="1.4"><path d="M64 236l76-44 72 26 84-48"/><path d="M64 236V150l76-44 72 26 84-48v86"/><path d="M140 192v-86M212 218v-86"/></g>' +
+    '<g stroke="url(#iag)" stroke-width="1.6" fill="none" opacity=".85">' +
+    '<path d="M110 96l70-36 70 36M110 96v72l70 36 70-36V96M110 168l70-36 70 36M180 60v72M180 132v72"/></g>' +
+    '<g fill="#fff"><circle cx="110" cy="96" r="5.5"/><circle cx="250" cy="96" r="5.5"/><circle cx="110" cy="168" r="5.5"/><circle cx="250" cy="168" r="5.5"/><circle cx="180" cy="204" r="5.5"/></g>' +
+    '<circle class="pulse" cx="180" cy="60" r="9" fill="url(#iag)"/><circle class="pulse p2" cx="180" cy="132" r="13" fill="url(#iag)"/>' +
+    '<g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#B8C3FF" letter-spacing="2">' +
+    '<text x="30" y="276">ACD</text><text x="104" y="276">TF</text><text x="166" y="276">BORNAGE</text><text x="272" y="276">LEVÉ</text></g>' +
+    '<g stroke="#22D3EE" stroke-width="1.2" opacity=".55"><path d="M24 264h312"/></g></svg>';
   var QL_SVG = '<svg class="float" width="100%" viewBox="0 0 360 240" style="max-width:460px" role="img" aria-label="Plan de lotissement dans Quantix Land"><rect x="4" y="4" width="352" height="232" rx="16" fill="#1E4777"/><rect x="4" y="4" width="352" height="32" rx="16" fill="#3B32A8"/>' +
     '<g fill="none" stroke="#C3CBFF" stroke-width="2"><path d="M30 60h90v60H30zM120 60h90v60h-90zM210 60h90v60h-90zM30 140h90v70H30zM120 140h90v70h-90zM210 140h90v70h-90z"/></g><path class="lot" d="M120 140h90v70h-90z" fill="#fff" opacity=".9"/><path d="M30 130h300" stroke="#fff" stroke-width="6" opacity=".3"/></svg>';
 
@@ -132,7 +144,13 @@
     var W2 = [['niveau-chantier', 'Nivellement de fouilles'], ['station-ecran', 'Acquisition'], ['gnss-base', 'Base GNSS'], ['implantation-gnss', 'Implantation'], ['jalon', 'Piquetage'], ['borne', 'Bornage'], ['recepteur', 'Récepteur GNSS'], ['aerien', 'Vue aérienne']];
     var wrow = function (L, dir) { var h = L.map(function (x, i) { return '<figure class="wall-it"><img src="/images/uploads/' + x[0] + '.jpg" alt="' + x[1] + '" loading="lazy"><figcaption><b>GQ-' + String(i + 1 + (dir ? 20 : 0)).padStart(3, '0') + '</b>' + x[1] + '</figcaption></figure>'; }).join(''); return '<div class="wall-row' + (dir ? ' rev' : '') + '"><div class="wall-track">' + h + h + '</div></div>'; };
     var wall = '<section class="section dark wall"><div class="container">' + headrow(eyebrow('05', 'Sur le terrain, partout') + h2('Nos équipes en mission'), btn('Voir nos chantiers', '#/galerie', 'light magnet')) + '</div>' + wrow(W1, 0) + wrow(W2, 1) + '</section>';
-    return hero + about + marquee + hscroll + doms + wall + vid + shop + team + ql + testBanner() + gal + news + refs + cta();
+    var iaTeaser = '<section class="section" style="padding-top:0"><div class="container"><div class="ia-teaser reveal">' +
+      '<div><p class="ia-tag">Nouveau · en conception</p>' +
+      '<h3 style="margin-top:14px">Quantix IA</h3>' +
+      '<p>L\u2019intelligence artificielle sp\u00e9cialis\u00e9e dans le foncier ivoirien et la topographie. Disponible mi-2027.</p></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:12px">' + btn('D\u00e9couvrir Quantix IA', '#/quantix-ia', 'light magnet') +
+      '<a class="btn ghostlight magnet" href="#/quantix-ia#ia-liste">\u00catre pr\u00e9venu' + ARROW + '</a></div></div></div></section>';
+    return hero + about + marquee + hscroll + doms + wall + vid + shop + team + ql + iaTeaser + testBanner() + gal + news + refs + cta();
   };
   P.services = function (id) {
     var svc = D.services.items;
@@ -226,6 +244,59 @@
       '<a class="btn ghostlight" href="#/contact" data-need="Logiciel / application sur mesure">Projet sur mesure' + ARROW + '</a></div></div><div style="display:flex;justify-content:center">' + QL_SVG + '</div></div></section>' + '<div style="height:clamp(40px,6vw,72px)"></div>' + testBanner() +
       section(headrow(eyebrow('01', 'Fonctionnalités') + h2('Ce que fait Quantix Land')) + numcards(s.quantix_land_fonctions)) +
       section(headrow(eyebrow('02', 'Sur mesure') + h2("Développement de logiciels et d'applications") + '<p class="lead reveal">Des outils numériques pensés par des géomètres, pour les professionnels du foncier, de la construction et de l\'aménagement.</p>') + numcards(s.sur_mesure), true) + cta();
+  };
+  P['quantix-ia'] = function () {
+    var opts = function (l) { return l.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(''); };
+    var dom = [
+      ['Le foncier ivoirien', 'ACD, titre foncier, attestation villageoise, lettre d’attribution, morcellement, mutation : ce que dit le droit ivoirien et les pièces à réunir, étape par étape.'],
+      ['Les démarches', 'Quel dossier déposer, auprès de quelle administration, dans quel ordre et avec quels délais.'],
+      ['La topographie', 'Bornage, levés, implantation, systèmes de coordonnées, tolérances et calculs : les réponses d’un métier, expliquées simplement.'],
+      ['Vos documents', 'Posez une question sur un plan ou un dossier et obtenez une réponse située dans le contexte ivoirien, pas une réponse générique.']
+    ];
+    var etapes = [
+      ['Conception', 'En cours', 'Définition du périmètre, collecte et vérification des sources juridiques et techniques ivoiriennes.'],
+      ['Essais internes', '2026 – 2027', 'Mise à l’épreuve sur les dossiers réels traités par nos géomètres.'],
+      ['Bêta privée', 'Début 2027', 'Ouverture aux inscrits de la liste d’attente, en priorité aux professionnels.'],
+      ['Sortie', 'Mi-2027', 'Mise à disposition générale, en lien avec Quantix Land.']
+    ];
+    return '<section class="section dark">' + contours() +
+      '<div class="container split" style="position:relative;align-items:flex-start">' +
+      '<div class="stack" style="gap:20px;flex:1 1 420px">' +
+      '<p class="crumb kick" style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lil)"><a href="#/logiciels" style="color:var(--lil);text-decoration:none">Logiciels</a> / Quantix IA</p>' +
+      '<img class="ia-logo kick" src="/images/uploads/quantix-ia-logo.png" alt="Quantix IA" width="163" height="46">' + '<p class="ia-tag kick">En conception · disponible mi-2027</p>' +
+      '<p class="qlword kick k2" style="font-size:clamp(44px,7vw,80px)"><span>Quantix</span><span>&nbsp;IA</span></p>' +
+      '<h1 class="split-h" style="margin:0;font-family:Inter;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.25">' + splitWords('L’intelligence artificielle spécialisée dans le foncier ivoirien et la topographie') + '</h1>' +
+      '<p class="lead kick k2" style="color:#DCE2F0">Une IA formée sur le droit foncier de Côte d’Ivoire et sur le métier de géomètre. Elle répond aux questions que se posent chaque jour les propriétaires, les promoteurs, les cabinets et les administrations — en connaissant le terrain ivoirien, et pas seulement la théorie.</p>' +
+      '<div class="kick k3" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn light magnet" href="#ia-liste">Être prévenu du lancement' + ARROW + '</a><a class="btn ghostlight" href="#/logiciels">Voir Quantix Land' + ARROW + '</a></div>' +
+      '<p style="margin:0;color:#9FB0CC;font-size:14px">Produit en cours de conception : les fonctions présentées ici peuvent évoluer d’ici la sortie.</p></div>' +
+      '<div style="flex:1 1 380px;display:flex;justify-content:center">' + IA_SVG + '</div></div></section>' +
+      section(headrow(eyebrow('01', 'Ce qu’elle saura faire') + h2('Les questions auxquelles elle répondra')) +
+        '<div class="grid" style="--min:260px;gap:18px">' + dom.map(function (d, i) {
+          return '<div class="numcard reveal"><b>0' + (i + 1) + '</b><h3>' + esc(d[0]) + '</h3><p>' + esc(d[1]) + '</p></div>';
+        }).join('') + '</div>') +
+      '<section class="section alt"><div class="container stack">' +
+      headrow(eyebrow('02', 'Calendrier') + h2('Où en est le projet')) +
+      '<ol class="ia-road">' + etapes.map(function (e, i) {
+        return '<li class="reveal' + (i === 0 ? ' now' : '') + '"><span class="q">' + esc(e[1]) + '</span><strong>' + esc(e[0]) + '</strong><p>' + esc(e[2]) + '</p></li>';
+      }).join('') + '</ol></div></section>' +
+      '<section class="section dark" id="ia-liste">' + contours(true) + '<div class="container split" style="position:relative;align-items:flex-start">' +
+      '<div class="stack" style="gap:18px;flex:1 1 360px">' + eyebrow('03', 'Liste d’attente') +
+      '<h2 class="h2 reveal">Soyez prévenu avant tout le monde</h2>' +
+      '<p class="lead reveal" style="color:#DCE2F0">Laissez vos coordonnées : nous vous écrirons à l’ouverture de la bêta privée, puis à la sortie. Les professionnels inscrits sont contactés en premier.</p>' +
+      '<ul class="checklist reveal" style="color:#fff"><li>Accès prioritaire à la bêta privée</li><li>Aucune publicité, uniquement les étapes du projet</li><li>Vos besoins pris en compte dans la conception</li><li>Désinscription à tout moment</li></ul></div>' +
+      '<form class="box" id="iaForm" name="liste-quantix-ia" style="flex:999 1 440px;min-width:0;color:var(--ink)">' +
+      '<p style="margin:0;font-family:var(--hf);font-weight:600;font-size:26px;color:var(--navy)">Rejoindre la liste d’attente</p>' +
+      '<input type="hidden" name="form-name" value="liste-quantix-ia"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>' +
+      '<div class="grid" style="--min:210px;gap:16px">' +
+      '<label>Nom et prénoms *<input name="nom" required autocomplete="name"></label>' +
+      '<label>Téléphone / WhatsApp *<input name="telephone" type="tel" required autocomplete="tel"></label>' +
+      '<label>E-mail<input name="email" type="email" autocomplete="email"></label>' +
+      '<label>Entreprise / structure<input name="entreprise" autocomplete="organization"></label>' +
+      '<label>Ville<input name="ville" placeholder="Ex. Abidjan, Yamoussoukro…"></label>' +
+      '<label>Vous êtes *<select name="profil" required>' + opts(['Cabinet de géomètre / topographe', 'Promoteur immobilier / lotisseur', 'Agence immobilière', 'Collectivité / administration', 'Notaire / juriste', 'Entreprise BTP', 'Particulier propriétaire', 'Étudiant / formation', 'Autre']) + '</select></label></div>' +
+      '<label>Quelle question aimeriez-vous lui poser ?<textarea name="message" rows="4" placeholder="Ex. comment transformer une ACD en titre foncier, quelle tolérance sur un bornage…"></textarea></label>' +
+      '<label style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:400"><input type="checkbox" name="accord" value="oui" required style="margin-top:3px;width:18px;height:18px;flex-shrink:0"> J’accepte que GeoQuantix me contacte au sujet de Quantix IA.</label>' +
+      '<button class="btn block" type="submit">M’inscrire à la liste</button><div id="iaOut" role="status"></div></form></div></section>' + cta();
   };
   P.formation = function () {
     var s = D.site;
@@ -344,7 +415,7 @@
     var seen = {}; NAV.forEach(function (n) { (n[2] || [n]).forEach(function (c) { if (!seen[c[0]]) { seen[c[0]] = 1; flat.push(c); } }); });
     var social = socialLinks('foot');
     return '<footer class="site">' + contours(true) + '<div class="container" style="position:relative"><div class="cols"><div><p class="logo" style="margin:0 0 12px"><span class="g" style="color:#C3CBFF">Geo</span><span class="q" style="color:#fff">Quantix</span></p><p style="margin:0">Topographie, équipements, terrains, logiciels et formation. ' + esc(s.slogan) + '.</p>' + '<p style="margin:18px 0 8px;color:#fff;font-weight:700">Suivez-nous</p>' + social + '</div>' +
-      '<div><h4>Liens utiles</h4><div class="foot-links">' + [['services', 'Nos services'], ['boutique', 'Boutique'], ['terrains', 'Terrains'], ['logiciels', 'Quantix Land'], ['/telechargement', 'Télécharger Quantix Land'], ['formation', 'Formation'], ['actualites', 'Actualités'], ['a-propos', 'À propos'], ['candidature', 'Recrutement']].map(function (n) { return '<a href="' + (n[0].charAt(0) === '/' ? n[0] : '#/' + n[0]) + '">' + n[1] + '</a>'; }).join('') + '</div></div>' +
+      '<div><h4>Liens utiles</h4><div class="foot-links">' + [['services', 'Nos services'], ['boutique', 'Boutique'], ['terrains', 'Terrains'], ['logiciels', 'Quantix Land'], ['/telechargement', 'Télécharger Quantix Land'], ['quantix-ia', 'Quantix IA'], ['formation', 'Formation'], ['actualites', 'Actualités'], ['a-propos', 'À propos'], ['candidature', 'Recrutement']].map(function (n) { return '<a href="' + (n[0].charAt(0) === '/' ? n[0] : '#/' + n[0]) + '">' + n[1] + '</a>'; }).join('') + '</div></div>' +
       '<div><h4>Contact</h4>' + s.telephones.map(function (t) { return '<a href="' + tel(t) + '" style="display:block;padding:2px 0">' + esc(t) + '</a>'; }).join('') + s.emails.map(function (m) { return '<a href="mailto:' + esc(m) + '" style="display:block;padding:2px 0">' + esc(m) + '</a>'; }).join('') + '<p>' + esc(s.adresse) + '<br>' + esc(s.boite_postale) + '</p></div>' +
       '<div><h4>Un projet ?</h4><p>Devis gratuit et réponse rapide.</p>' + btn('Demander un devis', '#/contact', 'light') + '</div></div>' +
       '<div class="legal"><span>© ' + new Date().getFullYear() + ' ' + esc(s.nom) + '. Tous droits réservés.</span><span>www.geoquantix.com</span></div></div></footer>' +
@@ -354,7 +425,7 @@
   }
 
   // ---------- rendu et routage
-  var TITLES = { 'test-quantix-land': 'Présentation de Quantix Land — janvier 2027', '': 'Topographie, équipements, terrains et formation', services: 'Services', boutique: 'Boutique', produit: 'Produit', panier: 'Panier', terrains: 'Terrains', logiciels: 'Quantix Land et logiciels', formation: 'Formation', actualites: 'Actualités', 'a-propos': 'À propos', equipe: 'Notre équipe', references: 'Références', galerie: 'Galerie', candidature: 'Candidature spontanée', contact: 'Contact' };
+  var TITLES = { 'test-quantix-land': 'Présentation de Quantix Land — janvier 2027', '': 'Topographie, équipements, terrains et formation', services: 'Services', boutique: 'Boutique', produit: 'Produit', panier: 'Panier', terrains: 'Terrains', logiciels: 'Quantix Land et logiciels', 'quantix-ia': 'Quantix IA — l’IA du foncier ivoirien', formation: 'Formation', actualites: 'Actualités', 'a-propos': 'À propos', equipe: 'Notre équipe', references: 'Références', galerie: 'Galerie', candidature: 'Candidature spontanée', contact: 'Contact' };
   function parse() { var h = (location.hash || '#/').replace(/^#\/?/, '').split('/'); return { route: h[0] || '', id: decodeURIComponent(h[1] || '') }; }
   function render(keepScroll) {
     var r = parse();
@@ -664,6 +735,22 @@
   document.addEventListener('submit', function (ev) {
     var f = ev.target; ev.preventDefault();
     var v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
+    if (f.id === 'iaForm') {
+      var oIa = document.getElementById('iaOut'), bIa = f.querySelector('button[type=submit]');
+      var recapIa = 'Liste d\u2019attente \u2014 Quantix IA\nNom : ' + v('nom') + '\nT\u00e9l. : ' + v('telephone') + (v('email') ? '\nE-mail : ' + v('email') : '') + (v('entreprise') ? '\nStructure : ' + v('entreprise') : '') + (v('ville') ? '\nVille : ' + v('ville') : '') + '\nProfil : ' + v('profil') + (v('message') ? '\nQuestion : ' + v('message') : '');
+      bIa.disabled = true; bIa.textContent = 'Envoi en cours\u2026';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          oIa.innerHTML = '<div class="result"><p style="font-weight:700;color:#1F8A4C;font-size:17px">Merci ' + esc(v('nom')) + ', vous \u00eates sur la liste.</p><p>Nous vous \u00e9crirons \u00e0 l\u2019ouverture de la b\u00eata priv\u00e9e, puis \u00e0 la sortie de Quantix IA, pr\u00e9vue mi-2027.</p><a class="btn dark" target="_blank" rel="noopener" href="' + wa(recapIa) + '">Nous \u00e9crire sur WhatsApp</a></div>';
+          f.querySelectorAll('input,select,textarea,button').forEach(function (x) { x.disabled = true; });
+        })
+        .catch(function () {
+          bIa.disabled = false; bIa.textContent = 'M\u2019inscrire \u00e0 la liste';
+          oIa.innerHTML = '<div class="result"><p style="font-weight:700">L\u2019envoi n\u2019a pas abouti.</p><p>Envoyez vos coordonn\u00e9es directement par WhatsApp.</p><a class="btn dark" target="_blank" rel="noopener" href="' + wa(recapIa) + '">Envoyer sur WhatsApp</a></div>';
+        });
+      return;
+    }
     if (f.id === 'qlTestForm') {
       var out = document.getElementById('qlTestOut'), b = f.querySelector('button[type=submit]');
       var recap = 'Inscription — présentation de Quantix Land (janvier 2027, Abidjan)\nNom : ' + v('nom') + '\nTél. : ' + v('telephone') + (v('email') ? '\nE-mail : ' + v('email') : '') + (v('entreprise') ? '\nEntreprise : ' + v('entreprise') : '') + (v('fonction') ? '\nFonction : ' + v('fonction') : '') + (v('ville') ? '\nVille : ' + v('ville') : '') + '\nProfil : ' + v('profil') + '\nParticipants : ' + v('participants') + '\nDisponibilité : ' + v('disponibilite') + (v('message') ? '\nMessage : ' + v('message') : '');
