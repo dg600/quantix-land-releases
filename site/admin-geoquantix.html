@@ -66,11 +66,11 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
   var filtreF = 'a-etablir';
   var STAT = { attente: 'À valider', payee: 'Payée', refusee: 'Refusée', annulee: 'Annulée', acceptee: 'Acceptée' };
   function api(fn, body) {
-    return fetch(BASE + '/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + T }, body: JSON.stringify(body) })
+    return fetch(BASE + '/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + encodeURIComponent(T) }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw new Error(r.erreur || 'Refusé.'); return r; });
   }
   function charger() {
-    return Promise.all([api('admin', { action: 'tableau' }), fetch(BASE + '/licences-admin', { headers: { Authorization: 'Bearer ' + T } }).then(function (r) { return r.json(); }).catch(function () { return { licences: [] }; })])
+    return Promise.all([api('admin', { action: 'tableau' }), fetch(BASE + '/licences-admin', { headers: { Authorization: 'Bearer ' + encodeURIComponent(T) } }).then(function (r) { return r.json(); }).catch(function () { return { licences: [] }; })])
       .then(function (r) { D = r[0]; D.licences = (r[1] && r[1].licences) || []; dessiner(); });
   }
   function dessiner() {
@@ -160,7 +160,7 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
     if (b.dataset.acc) { if (!confirm('Accepter cette demande de formule Spéciale ?')) return; return go(api('admin', { action: 'demandeDecider', id: b.dataset.acc, decision: 'acceptee' })); }
     if (b.dataset.ref) { var m = prompt('Motif du refus (envoyé au demandeur) :', ''); if (m === null) return; return go(api('admin', { action: 'demandeDecider', id: b.dataset.ref, decision: 'refusee', motif: m })); }
     if (b.dataset.let) {
-      return fetch(BASE + '/admin?lettre=' + encodeURIComponent(b.dataset.let), { headers: { Authorization: 'Bearer ' + T } }).then(function (r) { if (!r.ok) throw new Error('Lettre introuvable.'); return r.blob(); })
+      return fetch(BASE + '/admin?lettre=' + encodeURIComponent(b.dataset.let), { headers: { Authorization: 'Bearer ' + encodeURIComponent(T) } }).then(function (r) { if (!r.ok) throw new Error('Lettre introuvable.'); return r.blob(); })
         .then(function (bl) { window.open(URL.createObjectURL(bl), '_blank'); }).catch(function (x) { alert(x.message); });
     }
     if (b.dataset.lib) { if (!confirm('Libérer ce poste ? L’ordinateur perdra son accès à la licence.')) return; return go(api('licences-admin', { action: 'liberer', id: b.dataset.lib, hw: b.dataset.hw })); }
