@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide d'utilisation | Quantix Land 2027</title>
+<style>
+:root{--ink:#17162b;--mut:#5d5b78;--line:#e6e5f2;--brand:#4338ca;--soft:#f4f4fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 24px}
+header img{width:34px;height:34px}
+header b{font-size:17px}header b span{color:#6d6af5;font-size:13px;margin-left:4px}
+header .sp{flex:1}
+header input{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;width:260px}
+.wrap{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto}
+nav{position:sticky;top:59px;align-self:start;height:calc(100vh - 59px);overflow:auto;padding:20px 14px 40px 24px;border-right:1px solid var(--line);font-size:13.5px}
+nav a{display:block;color:var(--mut);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav a:hover,nav a.on{background:var(--soft);color:var(--brand)}
+nav .g{font-weight:700;color:var(--ink);margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+main{padding:28px 40px 80px;max-width:860px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.4px}
+h2{font-size:22px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 6px}
+p,li{color:#2c2b45}
+.lead{color:var(--mut);font-size:16px}
+ol,ul{padding-left:22px}
+li{margin:3px 0}
+code,kbd{font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.note{background:#f1f5ff;border:1px solid #dbe3ff;border-radius:10px;padding:10px 14px;margin:12px 0}
+.warn{background:#fff8ec;border-color:#f7dfb2}
+.path{font-weight:600;color:var(--brand)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{display:none}main{padding:20px}}
+@media print{header,nav{display:none}.wrap{display:block}main{max-width:none}h2{page-break-before:always}}
+</style>
+</head>
+<body>
+<header><img src="img/logo3d.svg" alt=""><b>Quantix Land<span>2027</span></b><span style="color:var(--mut)">Guide d'utilisation</span><span class="sp"></span><input id="q" placeholder="Rechercher dans le guide…"></header>
+<div class="wrap">
+<nav id="toc"></nav>
+<main id="doc">
+<h1>Guide d'utilisation de Quantix Land 2027</h1>
+<p class="lead">Quantix Land est le logiciel foncier de GEOQUANTIX pour les géomètres-experts, les cabinets, les entreprises de BTP, les mairies et les écoles de Côte d'Ivoire. Ce guide décrit chaque module dans l'ordre où vous l'utiliserez.</p>
+
+<h2 id="installer">1. Installer et démarrer</h2>
+<h3>Windows</h3>
+<ol><li>Téléchargez <code>QuantixLand2027-Setup</code> depuis geoquantix.com/telechargement.</li>
+<li>Ouvrez le fichier. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</li>
+<li>Lisez et acceptez les conditions d'utilisation, choisissez le dossier, puis laissez l'installation se terminer. Aucun droit administrateur n'est demandé.</li>
+<li>Le raccourci <b>Quantix Land 2027</b> apparaît sur le bureau et dans le menu Démarrer. Les fichiers <code>.qld</code> s'ouvrent par double-clic.</li></ol>
+<h3>Mac</h3>
+<ol><li>Téléchargez la version Apple Silicon (M1 à M4) ou Intel.</li><li>Ouvrez le fichier téléchargé et glissez <b>Quantix Land 2027</b> dans Applications.</li><li>Au premier lancement, macOS refuse d'ouvrir l'application : c'est normal, elle n'est pas encore signée chez Apple. Ouvrez <b>menu Pomme &rsaquo; Réglages Système &rsaquo; Confidentialité et sécurité</b>, descendez jusqu'à <b>Sécurité</b>, cliquez sur <b>Ouvrir quand même</b> en face de Quantix Land 2027, puis confirmez avec votre mot de passe. Une seule fois : macOS ne le redemandera plus. Sur macOS Sonoma et antérieurs, un clic droit sur l'application puis <b>Ouvrir</b> suffit.</li></ol>
+<h3>Mises à jour</h3>
+<p>Menu <span class="path">? › Rechercher des mises à jour</span>. Si une version plus récente existe, le logiciel ouvre la page de téléchargement : installez-la par-dessus l'ancienne, vos dessins sont conservés.</p>
+
+<h2 id="compte">2. Compte, organisation et licence</h2>
+<h3>Créer son compte</h3>
+<p>Au premier lancement, renseignez votre nom, votre adresse e-mail, votre téléphone et un mot de passe d'au moins 8 caractères. Tous les champs sont obligatoires. Un code à 6 chiffres est envoyé à votre adresse : saisissez-le pour confirmer le compte.</p>
+<h3>Mot de passe oublié</h3>
+<p>Sur l'écran de connexion, cliquez sur <b>Mot de passe oublié</b>. Vous recevez un code par e-mail. Vous pouvez aussi demander à l'administrateur de votre organisation de vous donner un code de réinitialisation.</p>
+<h3>Créer l'organisation</h3>
+<p>Le premier compte d'un cabinet crée l'organisation et en devient l'<b>administrateur</b>. Il renseigne la raison sociale, le numéro RCCM, l'e-mail et le téléphone de la société, puis choisit sa formule et démarre l'essai de 7 jours (ou colle une clé de licence reçue de GEOQUANTIX).</p>
+<div class="note"><b>Formule Géomètre expert.</b> Elle est réservée aux comptes créés avec une adresse <code>@geometre-expert.ci</code> : l'adresse fait office de justificatif, aucun numéro d'ordre n'est demandé.</div>
+<h3>Acheter ou renouveler la licence en ligne</h3>
+<ol><li>L'administrateur ouvre <span class="path">Compte › Organisation et licence</span> et clique sur <b>Acheter la licence</b> (ou <b>Renouveler ou modifier</b>).</li>
+<li>Il choisit la formule et la durée de la licence : 3 mois, 6 mois ou 1 an. Des utilisateurs supplémentaires ne peuvent être ajoutés qu'avec la licence d'un an.</li>
+<li>S'il a un <b>code promo d'ambassadeur</b>, il le saisit : 10 % de remise sur la licence d'un an (le code n'est pas accepté pour 3 ou 6 mois), affichée aussitôt. Lorsqu'une offre de lancement est en cours, elle ne se cumule pas avec le code promo : la plus avantageuse s'applique.</li>
+<li>Il vérifie le cadre <b>Facturation</b> (raison sociale, N° de compte contribuable, RCCM, adresse, e-mail) : ces informations servent à établir votre facture normalisée (FNE), transmise sous 48 heures.</li>
+<li>Il choisit le moyen de paiement :
+<ul><li><b>Wave, Orange Money, MTN MoMo, Moov Money ou Djamo</b> : la page de paiement de l'opérateur choisi s'ouvre ; validez le paiement sur votre téléphone. Dès qu'il est confirmé, la licence s'active d'elle-même sur tous les postes de l'organisation, sans clé à copier.</li>
+<li><b>Payer autrement</b> (virement, dépôt…) : la commande est enregistrée et vous recevez par e-mail les coordonnées de paiement et la référence à indiquer. Dès réception des fonds par GEOQUANTIX, votre licence vous est envoyée par e-mail et s'active toute seule dans le logiciel.</li></ul></li>
+<li>Un e-mail de remerciement récapitule l'achat (formule, utilisateurs, période, montant) et contient votre clé, à conserver. Un renouvellement garde la même licence et prolonge sa date de fin.</li></ol>
+
+<h3>Formule Spéciale</h3>
+<p>Dans la fenêtre des formules, <b>Demander la formule Spéciale</b> ouvre un formulaire : décrivez votre besoin et joignez votre lettre de demande (PDF ou image). GEOQUANTIX étudie la demande et vous répond par e-mail ; en cas d'accord, la formule devient disponible à l'achat.</p>
+<h3>Attribuer les postes aux collaborateurs</h3>
+<ol><li>L'administrateur ouvre <span class="path">Compte › Organisation et licence › Équipe</span>.</li>
+<li>Il ajoute un collaborateur par son adresse e-mail, ou génère un <b>code d'invitation</b> unique.</li>
+<li>Le collaborateur installe Quantix Land, crée son compte avec cette adresse (ou saisit le code) : son ordinateur reçoit un poste de la licence.</li></ol>
+<div class="note warn"><b>Attribution définitive.</b> Comme pour Microsoft Teams, un poste attribué ne peut pas être retiré pour être donné à un autre ordinateur. En cas de panne ou de départ, l'administrateur écrit à GEOQUANTIX, qui libère le poste.</div>
+<h3>Droits des collaborateurs</h3>
+<p>Pour chaque collaborateur, l'administrateur coche les familles de fonctions ouvertes : dessin et topographie, foncier, lotissement, copropriété, ventes, espace communal, TP, GNSS, administration. Un technicien peut ainsi n'accéder qu'aux fonctions techniques et un commercial qu'aux ventes. Une fonction verrouillée apparaît avec un cadenas.</p>
+<h3>Formules</h3>
+<table><tr><th>Formule</th><th>3 mois</th><th>6 mois</th><th>1 an</th><th>Utilisateurs inclus</th><th>Utilisateur supp. (licence d'un an)</th><th>Modules</th></tr>
+<tr><td>Géomètre expert</td><td>99 000 F</td><td>178 000 F</td><td>317 000 F</td><td>5</td><td>63 000 F</td><td>Tous les modules sans exception</td></tr>
+<tr><td>Cabinet BTP</td><td>89 000 F</td><td>160 000 F</td><td>285 000 F</td><td>5</td><td>57 000 F</td><td>Tout sauf l'espace communal, le certificat de localisation, la copropriété et les rapports Word du foncier</td></tr>
+<tr><td>Indépendant</td><td>34 000 F</td><td>61 000 F</td><td>109 000 F</td><td>1</td><td>-</td><td>Comme le Cabinet BTP, pour une personne</td></tr>
+<tr><td>Mairie</td><td>159 000 F</td><td>286 000 F</td><td>509 000 F</td><td>8</td><td>81 000 F</td><td>Tout sauf le certificat de localisation, la copropriété et les rapports Word du foncier</td></tr>
+<tr><td>École</td><td colspan="3">Gratuit, sur demande</td><td>30</td><td>1 000 F</td><td>Tous les modules, documents marqués « VERSION ACADEMIQUE »</td></tr>
+<tr><td>Spécial</td><td>189 000 F</td><td>340 000 F</td><td>605 000 F</td><td>10</td><td>97 000 F</td><td>Tous les modules, sur autorisation de GEOQUANTIX</td></tr></table>
+
+<h2 id="interface">3. L'interface</h2>
+<ul><li><b>Barre des menus</b> : Fichier, Affichage, Dessin, Carte, Foncier, Certificat, Lotissement, Copropriété, Ventes, Communal, Topo, TP, Géodésie, Contrôle, Outils, ?. Les libellés abrégés affichent leur nom complet au survol.</li>
+<li><b>Zone de dessin</b> au centre, fond noir ou blanc (<span class="path">Affichage › Fond noir / fond blanc</span>).</li>
+<li><b>Panneau de droite</b> : propriétés de l'objet sélectionné (lot, îlot, borne).</li>
+<li><b>Ligne de commande</b> en bas : tapez une commande (par exemple <code>LOT</code>) et validez par Entrée.</li></ul>
+<h3>Plusieurs dessins en onglets</h3>
+<p>Comme dans AutoCAD, chaque dessin ouvert a son onglet sous la barre de titre, dans la même fenêtre. Cliquez sur un onglet pour passer d'un dessin à l'autre, sur <b>+</b> pour un nouveau dessin, sur <b>×</b> pour le fermer. Au clavier : <kbd>Ctrl</kbd>+<kbd>Tab</kbd> (dessin suivant), <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Tab</kbd> (précédent), <kbd>Ctrl</kbd>+<kbd>F4</kbd> (fermer). Un dessin déjà ouvert n'est jamais ouvert deux fois.</p>
+<h3>Espace partagé de l'organisation</h3>
+<p>Les dessins de l'organisation sont rangés en ligne et visibles par tous les membres : plus besoin d'envoyer un fichier par e-mail ou WhatsApp. Dans <span class="path">Fichier › Ouvrir un dessin du cabinet</span>, la rubrique <b>Espace partagé de l'organisation</b> liste tous les dessins, la date de dernière modification, son auteur, et qui le modifie en ce moment.</p>
+<ul><li>Vos nouveaux dessins y sont ajoutés automatiquement (case à décocher pour les garder sur votre poste). Le bouton <b>Partager tous mes dessins</b> envoie ceux qui existaient déjà.</li>
+<li><b>Un seul membre modifie un dessin à la fois.</b> Celui qui l'ouvre en premier « a la main » : en haut à droite s'affiche <b>● Partagé, à jour</b>, et chaque modification est envoyée à l'organisation quelques secondes après.</li>
+<li>Les autres l'ouvrent en <b><svg class="ql-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" style="vertical-align:-1px"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Lecture seule</b>, avec le nom de la personne qui le modifie. Quand elle ferme son onglet, cliquez sur « Lecture seule » pour prendre la main ; la dernière version est chargée automatiquement.</li>
+<li>Sans connexion, vous continuez à travailler : l'envoi reprend dès le retour du réseau. Si un collègue a pris la main pendant une longue coupure, votre travail est gardé dans une copie « (copie à vérifier) », rien n'est écrasé.</li>
+<li><b>Retirer</b> enlève un dessin de l'espace partagé (administrateur ou auteur du partage) ; les copies déjà présentes sur les postes sont conservées.</li>
+<li>Modifier ou ajouter des dessins demande une licence en cours (ou l'essai gratuit). Si la licence expire, l'espace partagé reste consultable : vos dessins ne sont jamais bloqués, seule la modification attend le renouvellement.</li></ul>
+<h3>Nom du dessin</h3>
+<p>À l'ouverture du logiciel, le premier dessin s'appelle <b>Plan 1</b>, le suivant Plan 2, etc. Dès que vous l'enregistrez (<kbd>Ctrl</kbd>+<kbd>S</kbd>), le dessin prend le nom du fichier.</p>
+
+<h2 id="fichiers">4. Fichiers</h2>
+<table><tr><th>Action</th><th>Où</th></tr>
+<tr><td>Ouvrir un dessin Quantix Land</td><td><span class="path">Fichier › Ouvrir un fichier .qld</span> (seul format accepté ici)</td></tr>
+<tr><td>Importer un plan DXF, DWG, Shapefile, KaGeo</td><td><span class="path">Fichier › Importer</span></td></tr>
+<tr><td>Enregistrer sous un autre format</td><td><span class="path">Fichier › Enregistrer sous</span> : .qld, DXF, PDF, Shapefile, Google Earth (KML), points CSV, pack complet. Le nom proposé est celui du plan.</td></tr></table>
+<h3>Fichiers KaGeo (.GEO)</h3>
+<p><span class="path">Fichier › Importer › Un fichier KaGeo (.GEO)</span> lit directement le fichier KaGeo : les points (nom, X, Y, Z) et tous les objets, rangés dans les calques de KaGeo : ILOT (1), NO_ILOT (2), LOT (3), NO_LOT (4), POLYLIGNE (5), TF (6), NO_TF (7), POINT (8), NO_POINT (9), POLYGONALE (10), BATI_DUR (11), BATI_LEGER (12), LIMITE_SECTION (13), NOM_LOCALITE (14). La fenêtre de correspondance s'ouvre avec ces calques déjà reconnus (badge « KaGeo n »). Les numéros de lots et d'îlots, la section, le nom du lotissement, ainsi que le statut, le bâti, le propriétaire et le titre foncier de chaque lot sont repris. Les îlots d'équipement (CFP, ADM…) gardent leur nom comme usage. Vous pouvez aussi n'importer que les points.</p>
+<p>Dans l'autre sens, <span class="path">Fichier › Exporter › Pour KaGeo</span> enregistre un DXF dont les calques portent déjà les noms KaGeo : dans la fenêtre « Correspondance des calques » de KaGeo, chaque calque tombe sur le bon code.</p>
+<h3>Calques importés</h3>
+<p>Les calques d'un DXF ou d'un DWG gardent leur couleur et leur épaisseur d'origine ; un calque qui porte le nom d'un calque prédéfini (LOT, ILOT, BORNE…) lui transmet ses caractéristiques. Si vous chargez un plan dans un dessin qui contient déjà ces calques, le logiciel vous demande quelles caractéristiques garder : celles du dessin ou celles du fichier.</p>
+
+<h2 id="dessin">5. Dessiner</h2>
+<table><tr><th>Commande</th><th>Rôle</th></tr>
+<tr><td><code>L</code>, <code>PL</code>, <code>C</code>, <code>T</code></td><td>Ligne, polyligne, cercle, texte</td></tr>
+<tr><td><code>ARC</code></td><td>Arc par trois points</td></tr>
+<tr><td><code>DIV</code></td><td>Diviser une ligne, une polyligne, un arc ou un cercle en segments égaux</td></tr>
+<tr><td><code>MESU</code></td><td>Découper selon une longueur donnée</td></tr>
+<tr><td><code>COUPER</code></td><td>Couper un objet en un point</td></tr>
+<tr><td><code>COTL</code></td><td>Cote de distance, affichée sur le dessin</td></tr>
+<tr><td><code>COTA</code></td><td>Cote d'angle : cliquez deux segments, puis placez la cote ; ligne de cote et valeur forment un seul bloc</td></tr>
+<tr><td><code>M</code>, <code>CO</code>, <code>E</code></td><td>Déplacer, copier, effacer</td></tr>
+<tr><td><code>ZE</code>, <code>ZF</code></td><td>Zoom étendu, zoom par fenêtre</td></tr></table>
+<p>Saisie des points : <code>X,Y</code> en absolu, <code>@dx,dy</code> en relatif, <code>@distance&lt;gisement</code> en grades.</p>
+<h3>Unités du plan</h3>
+<p><span class="path">Dessin › Cotation › Unités du dessin</span> : longueurs en m, cm, mm ou km ; angles en grades, degrés décimaux, degrés-minutes-secondes ou radians ; nombre de décimales.</p>
+
+<h2 id="foncier">6. Foncier</h2>
+<ul><li><b>Dossier technique</b> urbain ou rural : définissez la parcelle (<code>PARC</code>), renseignez les informations du dossier, puis ouvrez le studio des dossiers techniques pour générer planche, plan de situation, rapport, procès-verbal et documents Word selon votre formule.</li>
+<li><b>Borne géodésique la plus proche</b> : <span class="path">Foncier › Borne géodésique la plus proche</span> affiche la carte des bornes RGIR de Côte d'Ivoire, la distance et la direction des cinq bornes les plus proches de la parcelle.</li></ul>
+
+<h2 id="lotissement">7. Lotissement</h2>
+<ol><li>Dessinez les îlots (<code>ILOT</code>) puis les lots (<code>LOT</code>), ou importez-les d'un DXF.</li>
+<li>Numérotez automatiquement les îlots puis les lots.</li>
+<li>Partagez un lot avec <code>PART</code> : parts égales ou surfaces imposées.</li>
+<li>Un îlot sans lot est un <b>équipement</b> : donnez-lui son nom (École, Marché…) dans le champ « Usage ». Il apparaît avec sa superficie dans les guides, il n'est jamais sauté.</li>
+<li><span class="path">Lotissement › Dénombrement des bornes</span> : nombre de bornes d'angle et de bornes intermédiaires, récapitulatif par lot, devis de bornage.</li>
+<li>Documents : récapitulatif du lotissement, guide d'attribution, tableau des lots.</li></ol>
+
+<h2 id="tp">8. Travaux publics (menu TP)</h2>
+<table><tr><th>Fonction</th><th>Ce qu'elle fait</th></tr>
+<tr><td>Dégagement des servitudes</td><td>Applique le décret n° 2021-679 du 3 novembre 2021 : lignes électriques aériennes et souterraines (de 0,50 m en BT isolée à 25 m en THT 400 kV), postes HTB et HTA, eau potable (captages, châteaux d'eau, conduites), assainissement (ravins, chenaux, canaux, caniveaux, stations, collecteurs selon le DN), gazoducs et oléoducs (servitude forte en trait plein, faible en tirets). Le type de chaque calque est proposé à partir de son nom et des textes voisins (tension, DN) ; vérifiez-le. Les ouvrages ponctuels (poste, château d'eau, forage) se dessinent en contour fermé, cercle ou point et la servitude est tracée tout autour. Le barème se consulte et s'adapte dans <span class="path">TP › Barème des servitudes</span>.</td></tr>
+<tr><td>Implantation des rues</td><td>Trace l'axe de chaque rue et la bande de décapage, à une distance des bornes que vous fixez, et produit les points d'implantation.</td></tr>
+<tr><td>Réseau électrique BT</td><td>Trace le réseau d'éclairage public le long des voies, avec quantités de poteaux et de câbles.</td></tr>
+<tr><td>Implantation des poteaux</td><td>Classe les poteaux (départ, alignement, angle, intersection, fin de ligne), affiche ceux que vous choisissez et exporte leurs coordonnées.</td></tr>
+<tr><td>Bornes de lots</td><td>Même dénombrement et devis que dans le menu Lotissement.</td></tr>
+<tr><td>Contrôle des voies</td><td>Mesure la largeur de chaque voie à intervalles réguliers et signale les voies non parallèles.</td></tr>
+<tr><td>Taux d'aménagement</td><td>Surface totale, surface utile, nombre de lots possible, taux d'espaces verts, d'équipements, de lots et de voirie, comparés aux normes que vous fixez, avec un avis sur la recevabilité du plan.</td></tr></table>
+
+<h2 id="copro">9. Copropriété</h2>
+<p>L'espace copropriété s'ouvre depuis <span class="path">Copropriété › Espace copropriété</span>. Sur le plan principal, la parcelle de l'immeuble reste repérée comme d'habitude.</p>
+<ol><li><b>Niveaux</b> : importez le plan d'architecture de chaque niveau (sans géoréférencement). Dans la fenêtre d'import, tracez un cadre dans l'aperçu pour ne garder qu'une partie du fichier (une planche parmi d'autres), puis indiquez l'unité : millimètres, centimètres, mètres, ou « plan à l'échelle, en cm sur le papier » avec son échelle (1/400, 1/100…). Un même plan peut servir à plusieurs niveaux semblables : cochez les niveaux auxquels il correspond. Tout est repris sans perte : textes (alignement, plusieurs lignes), arcs et cercles, couleurs et épaisseurs, blocs, hachures et aplats.</li>
+<li><b>Trois calques</b> : quels que soient les calques de l'architecte, chacun est rangé en partie privative, partie commune ou décor. Le bouton <b>Affichage du plan</b> montre le plan avec ses couleurs d'origine ou en trois calques.</li>
+<li><b>Contour du bâtiment</b> : un calque à part, tracé avec l'outil <b>B</b> sur chaque niveau. Il est repris en trait moyen sur le dossier technique vertical.</li>
+<li><b>Dessin à la main et accrochages</b> : les outils lot, partie commune et contour du bâtiment s'accrochent au plan de l'architecte : extrémité, milieu, intersection, centre, point proche, et fermeture sur le premier point. Les accrochages s'activent dans la barre du bas ; F3 les coupe tous, F8 (ou Maj) force l'orthogonal, Retour arrière enlève le dernier point. L'outil <b>⌖</b> prend un contour fermé du plan d'un clic et en fait un lot, une partie commune ou le contour du bâtiment.</li>
+<li><b>Lots</b> : les parties privatives sont numérotées 1A, 1B… pour le premier étage, 2D, 2G… (droite, gauche) au deuxième ; le numéro est le niveau suivi d'une lettre.</li>
+<li><b>Niveau entier</b> : si un copropriétaire prend tout un niveau, les parties communes de ce niveau deviennent privatives pour lui, sauf l'escalier et l'ascenseur.</li>
+<li><b>Hypothèses de calcul</b> : ouvertes à tout moment, même avant de créer les lots. La table des coefficients d'étage (avec ou sans ascenseur) se modifie case par case ; « Reporter sur les niveaux de l'immeuble » applique la table, « Valeurs d'origine » la rétablit. On choisit aussi l'arrondi des quotes-parts (à l'unité, ou exact avec un total juste par la méthode du plus fort reste) et on peut écrire des hypothèses particulières, reprises dans l'état descriptif. Un lot peut avoir sa propre part d'ascenseur (case « Part ascenseur propre à ce lot »).</li>
+<li><b>Calcul des quotes-parts</b> (même méthode que le classeur de calcul usuel) : propriété du sol en 10 000<sup>e</sup> = surface du lot / surface totale ; charges générales en 10 000<sup>e</sup> = surface × coefficient d'étage / total pondéré ; charges d'ascenseur en 1 000<sup>e</sup> = part ascenseur (identique pour chaque lot) × coefficient ascenseur du niveau / total. Le bouton <b>Classeur de calcul (Excel)</b> produit le classeur avec ses formules.</li>
+<li><b>État descriptif de division</b> (Word) : titre et titre foncier, description générale (composition, délimitation), hypothèses avec le tableau des coefficients, description de chaque lot avec ses trois quotes-parts, puis le tableau récapitulatif en paysage. Pour un appartement, écrivez sa composition dans la description du lot, une pièce par ligne (« Trois (03) chambres avec des salles d'eau ») : le nombre de pièces principales est compté automatiquement. Les numéros terminés par D ou G sont décrits « à droite » ou « à gauche du hall d'entrée ».</li>
+<li><b>Façade principale</b> : onglet « Façade principale ». Importez l'élévation de l'immeuble (même fenêtre d'import, cadre sur la façade). Les hauteurs de chaque niveau sont lues sur les repères de la façade (« Ground Level », « Level 01 », « R+2 », « Toiture »…) ou réparties régulièrement ; elles se corrigent dans le tableau ou en cliquant « Sur la façade » puis sur le dessin.</li>
+<li><b>Dossier technique vertical</b> : bouton <b>DTV</b> de l'espace copropriété. Une planche A4 par groupe de lots d'un même niveau et d'un même propriétaire (ou une par lot), présentée comme celle du cadastre : en-tête, plan de situation au 1/5000 comme pour le foncier urbain, tableau étage, n° de lot, surface, description et quotes-parts, plan du niveau avec le contour épais du ou des lots concernés et le nord, façade principale avec le niveau concerné hachuré, signatures. L'immeuble est bâti sur un lot du lotissement : importez le plan du lotissement dans le plan principal, puis choisissez ce lot (îlot, numéro) dans le studio. Il est noirci au plan de situation, comme pour le foncier urbain, et l'îlot et le lot sont reportés dans l'en-tête. Le tableau reprend, pour les lots de la planche, le calcul des quotes-parts et la description de l'état descriptif de division. <b>Nord</b> : l'architecte dessine la parcelle à l'horizontale, sans tenir compte du vrai nord ; la flèche est donc inclinée. Si la limite de la parcelle figure dans le plan de l'architecte, l'angle est calé automatiquement sur le lot du lotissement ; sinon, indiquez quel côté du lot est dessiné en bas, en haut, à gauche ou à droite du plan, ou saisissez l'angle. Rendu noir et blanc ou aux couleurs du plan ; échelles réglables (auto par défaut). Export PDF ou DXF.</li></ol>
+
+<h2 id="topo">10. Topographie</h2>
+<h3>Cheminement planimétrique</h3>
+<p>Encadré, fermé ou en antenne. Le résultat donne toujours la fermeture angulaire et la fermeture planimétrique, comparées à leurs tolérances (k × √n pour les angles, 1/N de la longueur pour les distances) avec un verdict « dans la tolérance » ou « hors tolérance ».</p>
+<h3>Nivellement direct</h3>
+<p>Encadré, fermé, en antenne ou aller-retour. Saisissez lectures arrière, lectures avant et portées. Le logiciel calcule la fermeture, la tolérance (k × √L en km ou k × √n stations), compense les dénivelées et donne les altitudes. En antenne, aucun contrôle n'est possible et le logiciel le signale.</p>
+<h3>MNT et courbes de niveau</h3>
+<p><span class="path">Topo › MNT et courbes de niveau</span>, rapport Word du MNT.</p>
+
+<h2 id="gnss">11. GNSS statique</h2>
+<ol><li>Réglages, import des fichiers RINEX, noms des points et hauteurs d'antenne.</li>
+<li>Contrôle qualité de chaque fichier, calcul des lignes de base.</li>
+<li>Contrôles de fermeture des boucles, compensation libre puis contrainte.</li>
+<li>Résultats : coordonnées, rapport complet, puis <b>fiche signalétique de borne d'appui</b> pour chaque point calculé (coordonnées WGS 84 et UTM, précisions en mm, état, deux photos, description, signatures).</li></ol>
+
+<h2 id="carte">12. Édition de carte</h2>
+<p>Le menu Carte ouvre la mise en page : la feuille sur un fond gris, règles en haut et à gauche, outils à gauche (carte, légende, échelle, nord, texte, image, formes, tableau), panneaux à droite (Éléments, Propriétés de l'objet, Mise en page, Guides, Atlas). Exportez en PDF ou en image.</p>
+
+<h2 id="raccourcis">13. Raccourcis clavier</h2>
+<table><tr><th>Touche</th><th>Action</th></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Enregistrer</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Annuler / rétablir</td></tr>
+<tr><td><kbd>F3</kbd> / <kbd>F7</kbd> / <kbd>F8</kbd></td><td>Accrochage / grille / ortho</td></tr><tr><td><kbd>Échap</kbd></td><td>Annuler la commande, fermer la fenêtre ouverte</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>F4</kbd></td><td>Dessin suivant / fermer le dessin</td></tr>
+<tr><td>Molette</td><td>Zoom</td></tr><tr><td>Clic droit ou Espace + glisser</td><td>Déplacer la vue</td></tr></table>
+
+<h2 id="aide">14. Assistance</h2>
+<p>Site : <b>www.geoquantix.com</b> · Vidéos de prise en main : chaîne YouTube GEOQUANTIX. Pour une licence, un poste à libérer ou une question, écrivez depuis le compte administrateur de votre organisation.</p>
+</main>
+</div>
+<script>
+(function(){
+  var toc=document.getElementById('toc'),hs=[].slice.call(document.querySelectorAll('main h2'));
+  toc.innerHTML='<div class="g">Sommaire</div>'+hs.map(function(h){return '<a href="#'+h.id+'">'+h.textContent+'</a>';}).join('');
+  var links=[].slice.call(toc.querySelectorAll('a'));
+  window.addEventListener('scroll',function(){var y=window.scrollY+90,cur=hs[0];hs.forEach(function(h){if(h.offsetTop<=y)cur=h;});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id);});});
+  var q=document.getElementById('q');
+  q.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=q.value.trim().toLowerCase();if(!t)return;var els=[].slice.call(document.querySelectorAll('main p,main li,main td,main h3'));var start=window.__qi||0;for(var i=0;i<els.length;i++){var k=(start+i)%els.length;if(els[k].textContent.toLowerCase().indexOf(t)>=0){window.__qi=k+1;els[k].scrollIntoView({block:'center'});els[k].style.background='#fff3c4';setTimeout(function(el){return function(){el.style.background='';};}(els[k]),1600);return;}}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paiement Quantix Land</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f3f4f8;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#17162b}
+.c{background:#fff;border:1px solid #d7d5e8;border-radius:10px;padding:30px 34px;max-width:460px;width:calc(100% - 32px);box-shadow:0 14px 40px rgba(22,26,40,.1)}
+h1{font-size:21px;margin:0 0 8px}p{line-height:1.55;color:#43415a}.ref{font-family:Consolas,monospace;background:#f3f2fb;border-radius:6px;padding:3px 8px}
+a{color:#3a32a2}
+</style>
+</head>
+<body>
+<div class="c">
+<h1 id="t">Merci pour votre paiement</h1>
+<p id="m">Retournez dans <b>Quantix Land</b> : dès que le paiement est confirmé, votre licence s’active toute seule. Vous recevez aussi un e-mail de confirmation avec votre clé, et votre facture normalisée suit sous 48 heures.</p>
+<p id="r"></p>
+<p>Si la licence n’est pas active dans les minutes qui suivent, écrivez-nous en indiquant la référence de votre commande : <a href="mailto:contact@geoquantix.com">contact@geoquantix.com</a>.</p>
+<p style="margin-bottom:0"><a href="/">Retour au site GEOQUANTIX</a></p>
+</div>
+<script>
+var q = new URLSearchParams(location.search), c = q.get('cmd');
+if (c && /^[A-Z0-9]+$/.test(c)) document.getElementById('r').innerHTML = 'Référence de la commande : <span class="ref">' + c + '</span>';
+if (q.get('r') === 'erreur') {
+  document.getElementById('t').textContent = 'Le paiement n’a pas abouti';
+  document.getElementById('m').textContent = 'Aucun montant n’a été débité. Retournez dans Quantix Land pour recommencer (Wave, Orange Money, MTN MoMo, Moov Money ou Djamo), ou choisissez « Payer autrement » : votre licence vous sera alors envoyée par e-mail à réception des fonds.';
+}
+</script>
+</body>
+</html>
