@@ -37,7 +37,7 @@
   function section(inner, alt) { return '<section class="section' + (alt ? ' alt' : '') + '"><div class="container stack">' + inner + '</div></section>'; }
   function checklist(items, cols) { return '<ul class="checklist' + (cols ? ' cols' : '') + '">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   function contours(small) {
-    return '<svg class="contours' + (small ? ' small' : '') + '" viewBox="0 0 760 560" aria-hidden="true"><g fill="none" stroke="#C3CBFF" stroke-width="1.4">' +
+    return '<svg class="contours' + (small ? ' small' : '') + '" viewBox="0 0 760 560" aria-hidden="true"><g fill="none" stroke="#CFCCC6" stroke-width="1.4">' +
       '<path d="M380 40 C540 20 700 140 670 290 C640 440 480 530 330 495 C180 460 110 330 155 205 C190 105 270 55 380 40 Z"/><path d="M383 95 C505 80 625 170 605 285 C585 400 465 460 345 438 C225 416 175 318 210 228 C238 152 295 108 383 95 Z"/>' +
       '<path d="M388 150 C470 140 555 200 543 283 C531 366 450 403 365 390 C280 377 248 307 270 245 C290 190 330 158 388 150 Z"/><path d="M393 205 C442 200 495 235 488 284 C481 333 433 353 383 345 C335 337 315 298 330 262 C344 230 362 210 393 205 Z"/>' +
       '<path d="M397 250 C420 248 442 264 439 287 C436 309 414 317 393 313 C373 309 365 293 371 278 C377 263 384 252 397 250 Z"/></g>' +
@@ -80,19 +80,19 @@
     }).join('') + '</div>';
   }
   var IA_SVG = '<svg class="float ia-art" width="100%" viewBox="0 0 360 300" style="max-width:420px" role="img" aria-label="Quantix IA, réseau neuronal sur une parcelle">' +
-    '<defs><linearGradient id="iag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B5BFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>' +
-    '<radialGradient id="iah" cx="50%" cy="42%" r="54%"><stop offset="0" stop-color="#6B5BFF" stop-opacity=".55"/><stop offset="1" stop-color="#6B5BFF" stop-opacity="0"/></radialGradient></defs>' +
+    '<defs><linearGradient id="iag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4794A"/><stop offset="1" stop-color="#DCCDB7"/></linearGradient>' +
+    '<radialGradient id="iah" cx="50%" cy="42%" r="54%"><stop offset="0" stop-color="#A4794A" stop-opacity=".55"/><stop offset="1" stop-color="#A4794A" stop-opacity="0"/></radialGradient></defs>' +
     '<circle cx="180" cy="132" r="128" fill="url(#iah)"/>' +
-    '<g fill="none" stroke="#C3CBFF" stroke-opacity=".30" stroke-width="1.4"><path d="M64 236l76-44 72 26 84-48"/><path d="M64 236V150l76-44 72 26 84-48v86"/><path d="M140 192v-86M212 218v-86"/></g>' +
+    '<g fill="none" stroke="#CFCCC6" stroke-opacity=".30" stroke-width="1.4"><path d="M64 236l76-44 72 26 84-48"/><path d="M64 236V150l76-44 72 26 84-48v86"/><path d="M140 192v-86M212 218v-86"/></g>' +
     '<g stroke="url(#iag)" stroke-width="1.6" fill="none" opacity=".85">' +
     '<path d="M110 96l70-36 70 36M110 96v72l70 36 70-36V96M110 168l70-36 70 36M180 60v72M180 132v72"/></g>' +
     '<g fill="#fff"><circle cx="110" cy="96" r="5.5"/><circle cx="250" cy="96" r="5.5"/><circle cx="110" cy="168" r="5.5"/><circle cx="250" cy="168" r="5.5"/><circle cx="180" cy="204" r="5.5"/></g>' +
     '<circle class="pulse" cx="180" cy="60" r="9" fill="url(#iag)"/><circle class="pulse p2" cx="180" cy="132" r="13" fill="url(#iag)"/>' +
-    '<g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#B8C3FF" letter-spacing="2">' +
+    '<g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#B9B6B0" letter-spacing="2">' +
     '<text x="30" y="276">ACD</text><text x="104" y="276">TF</text><text x="166" y="276">BORNAGE</text><text x="272" y="276">LEVÉ</text></g>' +
-    '<g stroke="#22D3EE" stroke-width="1.2" opacity=".55"><path d="M24 264h312"/></g></svg>';
+    '<g stroke="#A4794A" stroke-width="1.2" opacity=".55"><path d="M24 264h312"/></g></svg>';
   var QL_SVG = '<svg class="float" width="100%" viewBox="0 0 360 240" style="max-width:460px" role="img" aria-label="Plan de lotissement dans Quantix Land"><rect x="4" y="4" width="352" height="232" rx="16" fill="#1E4777"/><rect x="4" y="4" width="352" height="32" rx="16" fill="#3B32A8"/>' +
-    '<g fill="none" stroke="#C3CBFF" stroke-width="2"><path d="M30 60h90v60H30zM120 60h90v60h-90zM210 60h90v60h-90zM30 140h90v70H30zM120 140h90v70h-90zM210 140h90v70h-90z"/></g><path class="lot" d="M120 140h90v70h-90z" fill="#fff" opacity=".9"/><path d="M30 130h300" stroke="#fff" stroke-width="6" opacity=".3"/></svg>';
+    '<g fill="none" stroke="#CFCCC6" stroke-width="2"><path d="M30 60h90v60H30zM120 60h90v60h-90zM210 60h90v60h-90zM30 140h90v70H30zM120 140h90v70h-90zM210 140h90v70h-90z"/></g><path class="lot" d="M120 140h90v70h-90z" fill="#fff" opacity=".9"/><path d="M30 130h300" stroke="#fff" stroke-width="6" opacity=".3"/></svg>';
 
   // ---------- pages
   var P = {};
@@ -150,7 +150,7 @@
       '<p>L\u2019intelligence artificielle sp\u00e9cialis\u00e9e dans le foncier ivoirien et la topographie. Disponible mi-2027.</p></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:12px">' + btn('D\u00e9couvrir Quantix IA', '#/quantix-ia', 'light magnet') +
       '<a class="btn ghostlight magnet" href="#/quantix-ia#ia-liste">\u00catre pr\u00e9venu' + ARROW + '</a></div></div></div></section>';
-    return hero + about + marquee + hscroll + doms + wall + vid + shop + team + ql + iaTeaser + testBanner() + gal + news + refs + cta();
+    return hero + about + doms + hscroll + wall + vid + ql + iaTeaser + shop + team + gal + testBanner() + news + refs + cta();
   };
   P.services = function (id) {
     var svc = D.services.items;
@@ -694,7 +694,7 @@
     if (seen || Motion.reduce) { done(); return; }
     try { sessionStorage.setItem('gq-intro', '1'); } catch (e) {}
     var el = document.createElement('div'); el.className = 'intro';
-    el.innerHTML = '<svg class="intro-lines" viewBox="0 0 760 560" aria-hidden="true"><g fill="none" stroke="#C3CBFF" stroke-width="1.4"><path d="M380 40 C540 20 700 140 670 290 C640 440 480 530 330 495 C180 460 110 330 155 205 C190 105 270 55 380 40 Z"/><path d="M383 95 C505 80 625 170 605 285 C585 400 465 460 345 438 C225 416 175 318 210 228 C238 152 295 108 383 95 Z"/><path d="M388 150 C470 140 555 200 543 283 C531 366 450 403 365 390 C280 377 248 307 270 245 C290 190 330 158 388 150 Z"/><path d="M393 205 C442 200 495 235 488 284 C481 333 433 353 383 345 C335 337 315 298 330 262 C344 230 362 210 393 205 Z"/></g></svg>' +
+    el.innerHTML = '<svg class="intro-lines" viewBox="0 0 760 560" aria-hidden="true"><g fill="none" stroke="#CFCCC6" stroke-width="1.4"><path d="M380 40 C540 20 700 140 670 290 C640 440 480 530 330 495 C180 460 110 330 155 205 C190 105 270 55 380 40 Z"/><path d="M383 95 C505 80 625 170 605 285 C585 400 465 460 345 438 C225 416 175 318 210 228 C238 152 295 108 383 95 Z"/><path d="M388 150 C470 140 555 200 543 283 C531 366 450 403 365 390 C280 377 248 307 270 245 C290 190 330 158 388 150 Z"/><path d="M393 205 C442 200 495 235 488 284 C481 333 433 353 383 345 C335 337 315 298 330 262 C344 230 362 210 393 205 Z"/></g></svg>' +
       '<div class="intro-logo"><span class="g">Geo</span><span class="q">Quantix</span><i></i></div><p class="intro-tag">Précision · Innovation · Engagement</p><div class="intro-meta"><span data-n>000</span><span>Calibrage du terrain</span></div><div class="intro-panel"></div>';
     document.body.appendChild(el); document.body.classList.add('locked'); done();
     var n = el.querySelector('[data-n]'), t0 = performance.now(), D_ = 1900;
