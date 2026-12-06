@@ -52,14 +52,17 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
 <div class="card"><h2>Ambassadeurs et ventes</h2><div id="tp"></div></div></section>
 <section data-s="demandes" hidden><div class="card"><h2>Demandes de formule Spéciale</h2><div id="td"></div></div></section>
 <section data-s="comptes" hidden><div class="card"><div class="row"><h2>Comptes</h2><span class="muted" id="cn"></span></div>
-<div style="display:flex;gap:8px;margin-bottom:12px"><input id="cq" placeholder="E-mail, nom, téléphone ou organisation (vide : les plus récents)"><button class="btn pri" id="cgo" style="white-space:nowrap">Rechercher</button></div><div id="tco"><p class="muted">Lancez une recherche.</p></div></div></section>
+<div style="display:flex;gap:8px;margin-bottom:12px"><input id="cq" placeholder="E-mail, nom, téléphone ou organisation (vide : les plus récents)"><button class="btn pri" id="cgo" style="white-space:nowrap">Rechercher</button></div><div id="tco"><p class="muted">Lancez une recherche.</p></div></div>
+<div class="card" style="border-color:#f0c4c4"><h2 style="color:var(--ko)">Zone sensible : remise à zéro</h2>
+<p class="muted" style="margin-top:0">Efface <b>toutes</b> les données des utilisateurs : comptes, organisations, commandes et factures, demandes de formule Spéciale, essais gratuits, lots de clés, espaces partagés. Toutes les licences déjà émises sont révoquées. Seuls les codes ambassadeurs sont gardés (leurs ventes repartent de zéro). Chacun devra recréer son compte. <b>Cette opération est définitive.</b></p>
+<div style="display:flex;gap:8px;align-items:center"><input id="rzc" placeholder="Tapez TOUT EFFACER" style="max-width:260px"><button class="btn" id="rzgo" style="color:var(--ko);border-color:#f0c4c4;white-space:nowrap">Tout effacer</button><span class="muted" id="rzi"></span></div></div></section>
 <section data-s="dons" hidden>
-<div class="card"><h2>Offrir une licence à une organisation</h2><p class="muted" style="margin-top:0">L’organisation est désignée par l’e-mail d’un de ses membres. Si elle a déjà une licence en cours, la durée s’ajoute à la suite. Un e-mail lui est envoyé avec la clé ; aucune facture n’est établie.</p><div class="grid">
-<label class="w2">E-mail d’un membre<input id="oe" placeholder="client@exemple.ci"></label><label>Formule<select id="opk"></select></label><label>Durée (mois)<input id="om" type="number" min="1" max="36" value="12"></label>
+<div class="card"><h2>Offrir une licence à une organisation</h2><p class="muted" style="margin-top:0">L’organisation est désignée par l’e-mail d’un de ses membres. Par défaut la licence est à vie (Quantix Land 2027 et ses mises à jour). Une licence de quelques mois s’ajoute à la suite d’une licence en cours. Un e-mail lui est envoyé avec la clé ; aucune facture n’est établie.</p><div class="grid">
+<label class="w2">E-mail d’un membre<input id="oe" placeholder="client@exemple.ci"></label><label>Formule<select id="opk"></select></label><label>Durée<select id="om"><option value="vie" selected>À vie</option><option value="1">1 mois</option><option value="3">3 mois</option><option value="6">6 mois</option><option value="12">12 mois</option></select></label>
 <label>Postes<input id="ou" type="number" min="1" max="500" value="1"></label><label class="w2">Motif (interne)<input id="omo" placeholder="Geste commercial, partenaire…"></label></div>
 <div class="err" id="oerr"></div><p style="margin-bottom:0"><button class="btn pri" id="ogo">Offrir la licence</button></p></div>
-<div class="card"><h2>Créer un lot de clés à remettre</h2><p class="muted" style="margin-top:0">Pour une séance de démonstration, une école, des partenaires… Chaque clé ne sert qu’à une seule organisation : la personne choisit « J’ai une clé de licence » en créant son organisation dans Quantix Land. La durée court à partir d’aujourd’hui.</p><div class="grid">
-<label>Nombre de clés<input id="gn" type="number" min="1" max="200" value="20"></label><label>Formule<select id="gpk"></select></label><label>Durée (mois)<input id="gm" type="number" min="1" max="36" value="3"></label><label>Postes par clé<input id="gu" type="number" min="1" max="500" value="1"></label>
+<div class="card"><h2>Créer un lot de clés à remettre</h2><p class="muted" style="margin-top:0">Pour une séance de démonstration, une école, des partenaires… Chaque clé ne sert qu’à une seule organisation : la personne choisit « J’ai une clé de licence » en créant son organisation dans Quantix Land. Licences à vie par défaut ; une durée en mois court à partir d’aujourd’hui.</p><div class="grid">
+<label>Nombre de clés<input id="gn" type="number" min="1" max="200" value="20"></label><label>Formule<select id="gpk"></select></label><label>Durée<select id="gm"><option value="vie" selected>À vie</option><option value="1">1 mois</option><option value="3">3 mois</option><option value="6">6 mois</option><option value="12">12 mois</option></select></label><label>Postes par clé<input id="gu" type="number" min="1" max="500" value="1"></label>
 <label class="w2">Libellé (apparaît dans la licence)<input id="gl" placeholder="Séance de test du 9 janvier 2027"></label><label class="w2">Motif (interne)<input id="gmo"></label></div>
 <div class="err" id="gerr"></div><p style="margin-bottom:0"><button class="btn pri" id="ggo">Créer les clés</button></p></div>
 <div class="card"><h2>Lots créés</h2><div id="tdo"></div></div></section>
@@ -73,8 +76,12 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fm = function (n) { return String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' F'; };
   var fr = function (d) { var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; };
+  // licences à vie : échéance 31/12/2099
+  var vie = function (d) { return String(d || '') >= '2099'; };
+  var ech = function (d) { return vie(d) ? 'à vie' : 'jusqu’au ' + fr(d); };
+  var per = function (d1, d2) { return vie(d2) ? 'à vie depuis le ' + fr(d1) : 'du ' + fr(d1) + ' au ' + fr(d2); };
   var NOM = { ge: 'Géomètre expert', btp: 'Cabinet BTP', mairie: 'Mairie', indep: 'Indépendant', ecole: 'École', special: 'Spécial' };
-  var TYPE = { achat: 'Achat / renouvellement', versement2: 'Second versement', changement: 'Changement de formule', postes: 'Postes en plus' };
+  var TYPE = { achat: 'Licence à vie', offerte: 'Licence offerte', versement2: 'Second versement', changement: 'Changement de formule', postes: 'Postes en plus' };
   var filtreF = 'a-etablir';
   var STAT = { attente: 'À valider', payee: 'Payée', refusee: 'Refusée', annulee: 'Annulée', acceptee: 'Acceptée' };
   function api(fn, body) {
@@ -107,7 +114,7 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
         : '<span class="ech ' + (h < 0 ? 'retard' : h < 12 ? 'proche' : '') + '">' + (h < 0 ? 'En retard de ' + Math.ceil(-h) + ' h' : 'Dans ' + Math.floor(h) + ' h') + '</span><br><span class="muted" style="font-size:11.5px">avant le ' + new Date(fa.echeance).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) + '</span>';
       return '<tr><td>' + ech + '</td><td class="fac"><b>' + esc(F.raison || c.org) + '</b>' + (F.ncc ? '<br>NCC ' + esc(F.ncc) : '<br><span style="color:var(--w)">NCC non communiqué</span>') + (F.rccm ? ' · RCCM ' + esc(F.rccm) : '') +
         '<br>' + esc([F.adresse, F.ville].filter(Boolean).join(', ')) + '<br>' + esc([F.tel, F.email].filter(Boolean).join(' · ')) + (F.contact ? '<br><span class="muted">Contact : ' + esc(F.contact) + '</span>' : '') + '</td>' +
-        '<td class="fac">' + esc(TYPE[c.type] || c.type) + ' ' + esc(c.formule || NOM[c.pk] || c.pk) + ', ' + c.u + ' utilisateur(s)' + (c.licence ? '<br>du ' + fr(c.licence.d1) + ' au ' + fr(c.licence.d2) : '') + '<br><span class="muted">' + esc(c.id) + '</span></td>' +
+        '<td class="fac">' + esc(TYPE[c.type] || c.type) + ' ' + esc(c.formule || NOM[c.pk] || c.pk) + ', ' + c.u + ' utilisateur(s)' + (c.licence ? '<br>' + per(c.licence.d1, c.licence.d2) : '') + '<br><span class="muted">' + esc(c.id) + '</span></td>' +
         '<td class="n"><b>' + fm(c.total) + '</b></td><td class="fac">' + fr(c.payeeLe) + '<br><span class="muted">' + esc(c.via) + '</span></td>' +
         '<td><button class="btn" data-cop="' + c.id + '">Copier</button>' + (fa.statut !== 'transmise' ? ' <button class="btn pri" data-fac="' + c.id + '">Facture transmise</button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table>' : '<p class="muted">' + (filtreF === 'a-etablir' ? 'Aucune facture à établir.' : 'Aucune facture.') + '</p>';
@@ -117,13 +124,13 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
         ((p.ventes || []).length ? '<tr><td></td><td colspan="7" class="muted" style="font-size:12px;padding-top:0">' + p.ventes.map(function (v) { return fr(v.date) + ' : ' + esc(v.org) + ' (' + fm(v.montant) + ')'; }).join(' · ') + '</td></tr>' : '');
     }).join('') + '</tbody></table>' : '<p class="muted">Aucun code promo pour l’instant.</p>';
     $('#td').innerHTML = D.demandes.length ? '<table><thead><tr><th>Date</th><th>Organisation</th><th>Motif</th><th class="n">Postes</th><th>Lettre</th><th>Statut</th><th></th></tr></thead><tbody>' + D.demandes.map(function (d) {
-      return '<tr><td>' + fr(d.cree) + '</td><td><b>' + esc(d.orgNom) + '</b><br><span class="muted">' + esc(d.nom) + ', ' + esc(d.par) + ', ' + esc(d.tel || '') + '<br>RCCM ' + esc(d.rccm || '') + '</span></td><td style="max-width:340px">' + esc(d.motif) + '</td><td class="n">' + d.postes + '</td>' +
+      return '<tr><td>' + fr(d.cree) + '</td><td><b>' + esc(d.orgNom) + '</b><br><span class="muted">' + esc(d.nom) + ', ' + esc(d.par) + ', ' + esc(d.tel || '') + '<br>' + (d.ncc ? 'NCC ' + esc(d.ncc) : 'RCCM ' + esc(d.rccm || '')) + '</span></td><td style="max-width:340px">' + esc(d.motif) + '</td><td class="n">' + d.postes + '</td>' +
         '<td><button class="btn" data-let="' + d.id + '">Voir la lettre</button></td><td><span class="tag t-' + d.statut + '">' + (STAT[d.statut] || d.statut) + '</span>' + (d.motifRefus ? '<br><span class="muted" style="font-size:12px">' + esc(d.motifRefus) + '</span>' : '') + '</td>' +
         '<td>' + (d.statut === 'attente' ? '<button class="btn pri" data-acc="' + d.id + '">Accepter</button> <button class="btn ko" data-ref="' + d.id + '">Refuser</button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table>' : '<p class="muted">Aucune demande.</p>';
     dessinerDons();
     $('#tl').innerHTML = D.licences.length ? '<table><thead><tr><th>Licence</th><th>Organisation</th><th>Formule</th><th class="n">Postes</th><th>Validité</th><th>Postes activés</th><th></th></tr></thead><tbody>' + D.licences.map(function (l) {
-      return '<tr><td><b>' + esc(l.id) + '</b>' + (l.revoquee ? '<br><span class="tag t-refusee">Révoquée</span>' : '') + '</td><td>' + esc(l.org) + '</td><td>' + esc(NOM[l.pack] || l.pack) + '</td><td class="n">' + l.postes + ' / ' + l.places + '</td><td>' + fr(l.d1) + ' au ' + fr(l.d2) + '</td>' +
+      return '<tr><td><b>' + esc(l.id) + '</b>' + (l.revoquee ? '<br><span class="tag t-refusee">Révoquée</span>' : '') + '</td><td>' + esc(l.org) + '</td><td>' + esc(NOM[l.pack] || l.pack) + '</td><td class="n">' + l.postes + ' / ' + l.places + '</td><td>' + (vie(l.d2) ? 'À vie depuis le ' + fr(l.d1) : fr(l.d1) + ' au ' + fr(l.d2)) + '</td>' +
         '<td style="font-size:12px">' + (l.detail || []).map(function (x) { return esc(x.nom || 'Poste') + ' <span class="muted">(vu le ' + fr(x.vu) + ')</span> <button class="btn" style="padding:2px 7px;font-size:11px" data-lib="' + esc(l.id) + '" data-hw="' + esc(x.hw) + '">Libérer</button>'; }).join('<br>') + '</td>' +
         '<td><button class="btn ' + (l.revoquee ? '' : 'ko') + '" data-rev="' + esc(l.id) + '" data-v="' + (l.revoquee ? 'retablir' : 'revoquer') + '">' + (l.revoquee ? 'Rétablir' : 'Révoquer') + '</button></td></tr>';
     }).join('') + '</tbody></table>' : '<p class="muted">Aucune licence activée.</p>';
@@ -136,7 +143,7 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
       var o = c.org, L = o && o.licence, etat = c.banni ? '<span class="tag t-refusee">Suspendu</span><br><span class="muted" style="font-size:11.5px">' + esc(c.banni.motif || '') + '</span>' : !c.verifie ? '<span class="tag t-attente">E-mail non confirmé</span>' : '<span class="tag t-payee">Actif</span>';
       return '<tr><td><b>' + esc(c.prenoms + ' ' + c.nom) + '</b><br>' + esc(c.email) + '<br><span class="muted" style="font-size:11.5px">' + esc(c.fonction || '') + ' · créé le ' + fr(c.cree) + '</span></td><td>' + esc(c.tel || '') + '</td>' +
         '<td>' + (o ? esc(o.nom) + (o.supprimee ? ' <span class="tag t-annulee">supprimée</span>' : '') + '<br><span class="muted" style="font-size:11.5px">' + esc(o.formule || '') + ' · ' + (o.role === 'admin' ? 'administrateur' : 'membre') + ' · ' + o.membres + ' membre(s)</span>' : '<span class="muted">aucune</span>') + '</td>' +
-        '<td>' + (L && L.id ? esc(L.id) + '<br><span class="muted" style="font-size:11.5px">jusqu’au ' + fr(L.d2) + ' · ' + L.u + ' poste(s)' + (L.offerte ? ' · offerte' : '') + '</span>' : L ? 'clé saisie' : o && o.essai ? 'Essai depuis le ' + fr(o.essai) : c.essai ? '<span class="muted">essai utilisé</span>' : '<span class="muted">aucune</span>') + '</td>' +
+        '<td>' + (L && L.id ? esc(L.id) + '<br><span class="muted" style="font-size:11.5px">' + ech(L.d2) + ' · ' + L.u + ' poste(s)' + (L.offerte ? ' · offerte' : '') + '</span>' : L ? 'clé saisie' : o && o.essai ? 'Essai depuis le ' + fr(o.essai) : c.essai ? '<span class="muted">essai utilisé</span>' : '<span class="muted">aucune</span>') + '</td>' +
         '<td>' + etat + '</td><td style="white-space:nowrap">' +
         (c.banni ? '<button class="btn" data-cb="' + esc(c.email) + '" data-v="0">Rétablir</button>' : '<button class="btn" data-cb="' + esc(c.email) + '" data-v="1">Suspendre</button>') +
         (o ? ' <button class="btn" data-co="' + esc(c.email) + '">Offrir une licence</button>' : '') +
@@ -150,13 +157,13 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
   }
   function dessinerDons() {
     var L = D.dons || [];
-    $('#tdo').innerHTML = L.length ? '<table><thead><tr><th>Date</th><th>Libellé</th><th>Formule</th><th class="n">Clés</th><th>Valables jusqu’au</th><th></th></tr></thead><tbody>' + L.map(function (g) {
-      return '<tr><td>' + fr(g.cree) + '</td><td><b>' + esc(g.libelle) + '</b>' + (g.motif ? '<br><span class="muted" style="font-size:11.5px">' + esc(g.motif) + '</span>' : '') + '</td><td>' + esc(g.formule) + ' · ' + g.u + ' poste(s)</td><td class="n">' + g.cles.length + '</td><td>' + fr(g.d2) + '</td><td><button class="btn" data-gcsv="' + g.id + '">Télécharger (CSV)</button></td></tr>';
+    $('#tdo').innerHTML = L.length ? '<table><thead><tr><th>Date</th><th>Libellé</th><th>Formule</th><th class="n">Clés</th><th>Validité</th><th></th></tr></thead><tbody>' + L.map(function (g) {
+      return '<tr><td>' + fr(g.cree) + '</td><td><b>' + esc(g.libelle) + '</b>' + (g.motif ? '<br><span class="muted" style="font-size:11.5px">' + esc(g.motif) + '</span>' : '') + '</td><td>' + esc(g.formule) + ' · ' + g.u + ' poste(s)</td><td class="n">' + g.cles.length + '</td><td>' + (vie(g.d2) ? 'À vie' : fr(g.d2)) + '</td><td><button class="btn" data-gcsv="' + g.id + '">Télécharger (CSV)</button></td></tr>';
     }).join('') + '</tbody></table>' : '<p class="muted">Aucun lot pour l’instant.</p>';
   }
   function csvLot(g) {
     var q = function (v) { v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var L = [['N°', 'Licence', 'Formule', 'Postes', 'Valable jusqu’au', 'Clé à saisir dans Quantix Land']].concat(g.cles.map(function (c, i) { return [i + 1, c.id, g.formule, g.u, fr(g.d2), c.cle]; }));
+    var L = [['N°', 'Licence', 'Formule', 'Postes', 'Validité', 'Clé à saisir dans Quantix Land']].concat(g.cles.map(function (c, i) { return [i + 1, c.id, g.formule, g.u, vie(g.d2) ? 'à vie' : fr(g.d2), c.cle]; }));
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.map(function (l) { return l.map(q).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     a.download = 'Cles Quantix Land - ' + g.libelle.replace(/[\\/:*?"<>|]/g, ' ') + '.csv'; a.click();
   }
@@ -182,19 +189,33 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
     a.download = 'factures-quantix-land-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
   };
   $('#fc').onclick = function (e) { var b = e.target.closest('[data-f]'); if (!b) return; filtre = b.dataset.f; document.querySelectorAll('#fc button').forEach(function (x) { x.classList.toggle('on', x === b); }); dessiner(); };
+  $('#rzgo').onclick = function () {
+    var c = $('#rzc').value.trim().toUpperCase();
+    if (c !== 'TOUT EFFACER') { $('#rzi').textContent = 'Tapez TOUT EFFACER pour confirmer.'; return; }
+    if (!confirm('Effacer définitivement toutes les données des utilisateurs ?\n\nComptes, organisations, commandes, factures, essais, lots de clés et espaces partagés seront supprimés, et toutes les licences révoquées. Cette opération ne peut pas être annulée.')) return;
+    var btn = $('#rzgo'), tot = { e: 0, r: 0 }; btn.disabled = true;
+    (function tour(suite) {
+      $('#rzi').textContent = 'Effacement en cours… ' + tot.e + ' élément(s) effacé(s), ' + tot.r + ' licence(s) révoquée(s)';
+      api('admin', { action: 'remise', confirmer: c, suite: suite }).then(function (r) {
+        tot.e += r.effaces; tot.r += r.revoquees;
+        if (!r.fini) return tour(true);
+        $('#rzi').textContent = 'Terminé : ' + tot.e + ' élément(s) effacé(s), ' + tot.r + ' licence(s) révoquée(s).'; $('#rzc').value = ''; btn.disabled = false; CO = []; dessinerComptes(); return charger();
+      }).catch(function (x) { $('#rzi').textContent = x.message; btn.disabled = false; });
+    })(false);
+  };
   $('#cgo').onclick = chercherComptes; $('#cq').onkeydown = function (e) { if (e.key === 'Enter') chercherComptes(); };
   $('#ogo').onclick = function () {
     var e = $('#oe').value.trim(); if (!e) { $('#oerr').textContent = 'Indiquez l’e-mail d’un membre de l’organisation.'; return; }
     if (!confirm('Offrir cette licence ? Un e-mail sera envoyé à l’organisation.')) return;
     $('#ogo').disabled = true;
-    api('admin', { action: 'licenceOffrir', email: e, pk: $('#opk').value, mois: +$('#om').value, u: +$('#ou').value, motif: $('#omo').value.trim() })
-      .then(function (r) { $('#oerr').textContent = ''; alert('Licence offerte à ' + r.org + ', valable jusqu’au ' + fr(r.d2) + '.'); $('#oe').value = ''; $('#omo').value = ''; return charger(); })
+    api('admin', { action: 'licenceOffrir', email: e, pk: $('#opk').value, mois: $('#om').value, u: +$('#ou').value, motif: $('#omo').value.trim() })
+      .then(function (r) { $('#oerr').textContent = ''; alert('Licence offerte à ' + r.org + ', ' + (vie(r.d2) ? 'à vie' : 'valable jusqu’au ' + fr(r.d2)) + '.'); $('#oe').value = ''; $('#omo').value = ''; return charger(); })
       .catch(function (x) { $('#oerr').textContent = x.message; }).then(function () { $('#ogo').disabled = false; });
   };
   $('#ggo').onclick = function () {
     var n = +$('#gn').value; if (!confirm('Créer ' + n + ' clé(s) de licence ?')) return;
     $('#ggo').disabled = true;
-    api('admin', { action: 'clesEmettre', n: n, pk: $('#gpk').value, mois: +$('#gm').value, u: +$('#gu').value, libelle: $('#gl').value.trim(), motif: $('#gmo').value.trim() })
+    api('admin', { action: 'clesEmettre', n: n, pk: $('#gpk').value, mois: $('#gm').value, u: +$('#gu').value, libelle: $('#gl').value.trim(), motif: $('#gmo').value.trim() })
       .then(function (r) { $('#gerr').textContent = ''; csvLot(r.lot); return charger(); })
       .catch(function (x) { $('#gerr').textContent = x.message; }).then(function () { $('#ggo').disabled = false; });
   };
@@ -211,7 +232,7 @@ label{display:block;font-size:12px;color:var(--m)}label input,label select{margi
     if (b.dataset.cop) {
       var c = D.commandes.filter(function (x) { return x.id === b.dataset.cop; })[0], F = c.facturation || {};
       var t = ['Client : ' + (F.raison || c.org), 'NCC : ' + (F.ncc || ''), 'RCCM : ' + (F.rccm || ''), 'Adresse : ' + [F.adresse, F.ville].filter(Boolean).join(', '), 'Téléphone : ' + (F.tel || ''), 'E-mail : ' + (F.email || ''), 'Contact : ' + (F.contact || ''), '',
-        'Désignation : ' + (TYPE[c.type] || c.type) + ' licence Quantix Land 2027, formule ' + (c.formule || c.pk) + ', ' + c.u + ' utilisateur(s)' + (c.licence ? ', du ' + fr(c.licence.d1) + ' au ' + fr(c.licence.d2) : '')]
+        'Désignation : ' + (TYPE[c.type] || c.type) + ' licence Quantix Land 2027, formule ' + (c.formule || c.pk) + ', ' + c.u + ' utilisateur(s)' + (c.licence ? ', ' + per(c.licence.d1, c.licence.d2) : '')]
         .concat((c.lignes || []).filter(function (l) { return l[1] != null; }).map(function (l) { return '  ' + l[0] + ' : ' + fm(l[1]); }))
         .concat(['Montant réglé : ' + fm(c.total) + ' CFA', 'Paiement : ' + (c.via || '') + ' (' + fr(c.payeeLe) + ')', 'Référence commande : ' + c.id]).join('\n');
       return navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier'; }, 1500); }, function () { prompt('Copiez ces informations :', t); });

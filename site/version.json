@@ -1,7 +1,7 @@
 {
-  "version": "2027.1.3",
+  "version": "2027.1.4",
   "nom": "Quantix Land 2027",
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "page": "https://www.geoquantix.com/telechargement",
-  "notes": "Quantix Land 2027.1.3 : paiement en ligne de la licence par Wave, Orange Money, MTN MoMo, Moov Money ou Djamo, avec activation automatique dès la confirmation. Comprend les corrections de 2027.1.2 (nom du dessin à l'enregistrement, barre d'outils stable, hypothèses de copropriété, fond national plus fluide) et les nouveautés de 2027.1.1."
+  "notes": "Quantix Land 2027.1.4 : licence à vie (mises à jour 2027 gratuites), ouverture des fichiers DWG rétablie, achat de la licence dès la création du compte, zoom par fenêtre dans la barre de zoom, curseur plus petit, numéro de compte contribuable (NCC) pour les organisations, annonce de la formule Spéciale accordée, barre d'outils stable et fichiers lourds plus fluides. Après la remise à zéro des comptes, chacun recrée son compte au premier lancement."
 }
