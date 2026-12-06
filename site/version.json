@@ -1,7 +1,7 @@
 {
-  "version": "2027.1.2",
+  "version": "2027.1.3",
   "nom": "Quantix Land 2027",
   "date": "2026-12-04",
   "page": "https://www.geoquantix.com/telechargement",
-  "notes": "Quantix Land 2027.1.2 : le dessin prend le nom choisi à l'enregistrement (et celui du fichier à l'ouverture) ; barre d'outils stable après la copropriété ; fenêtre des hypothèses de calcul réorganisée ; fond national bien plus fluide. Comprend aussi les nouveautés de 2027.1.1 : import DXF sans perte, copropriété et dossier technique vertical, rues et bâtiments sur les dossiers techniques."
+  "notes": "Quantix Land 2027.1.3 : paiement en ligne de la licence par Wave, Orange Money, MTN MoMo, Moov Money ou Djamo, avec activation automatique dès la confirmation. Comprend les corrections de 2027.1.2 (nom du dessin à l'enregistrement, barre d'outils stable, hypothèses de copropriété, fond national plus fluide) et les nouveautés de 2027.1.1."
 }
