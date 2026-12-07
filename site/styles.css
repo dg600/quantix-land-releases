@@ -867,3 +867,72 @@ body.has-cur a,body.has-cur button,body.has-cur .navlink{cursor:pointer !importa
 .progress{background:var(--acc)}
 .hscroll,.hscroll.dark{background:var(--dark)}
 .ql{background:var(--dark)}
+
+/* ==========================================================================
+   RETOUR À L'IDENTITÉ GEOQUANTIX — décembre 2026
+   Indigo #3832A5 et noir, repris du logo officiel. Logo réel en en-tête.
+   ========================================================================== */
+:root{
+  --ind:#3832A5; --ind2:#2A2583; --ind-clair:#6F67D6; --ind-pale:#EFEEF9;
+  --acc:#3832A5; --acc2:#2A2583; --acc-soft:#EFEEF9; --lil:#C3BDF0;
+  --ink:#0E0E14; --ink2:#23232E; --mut:#64647A;
+  --page:#FFFFFF; --stone:#F5F5FA; --stone2:#E9E9F2; --line:#E2E2EE;
+  --dark:#15152A; --dark2:#1F1F3C; --navy:#15152A; --navy2:#1F1F3C;
+  --hf:'Josefin Sans',Inter,sans-serif;
+}
+h1,h2,.display,.h2,.mega,.mega2,.ia-road strong,.ia-teaser h3,.stats strong,.numcard b,.steps b,.qlword span{
+  font-family:var(--hf);font-weight:700;letter-spacing:-.005em}
+.h2{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.08}
+.mega,.mega2,.hero h1{font-weight:700;font-size:clamp(2.5rem,5.8vw,4.8rem);line-height:1.06}
+.mega .accent,.mega2 .accent,.hero h1 em{color:var(--lil);font-style:normal}
+.dark .h2,.banner h1{color:#fff}
+.eyebrow{color:var(--ind);font-family:Inter,sans-serif}
+.eyebrow::before{background:var(--ind)}
+.dark .eyebrow{color:var(--lil)} .dark .eyebrow::before{background:var(--lil)}
+
+/* logo officiel */
+.logo{display:inline-flex;align-items:center;gap:0}
+.logo img{display:block;height:34px;width:auto}
+.logo.foot img{height:40px}
+.mobilenav .logo img{height:30px}
+@media(max-width:700px){.logo img{height:28px}}
+
+/* composants : retour à l'indigo */
+.btn{background:var(--ind);border-color:var(--ind);border-radius:4px}
+.btn:hover{background:var(--ind2);border-color:var(--ind2)}
+.btn.light{background:#fff;color:var(--ind);border-color:#fff}
+.btn.light:hover{background:var(--ind-pale);color:var(--ind2);border-color:var(--ind-pale)}
+.btn.ghost{background:transparent;color:var(--ind);border-color:var(--ind)}
+.btn.ghost:hover{background:var(--ind);color:#fff}
+.btn.ghostlight:hover{background:#fff;color:var(--ind)}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+.btn.dark:hover{background:var(--ind);border-color:var(--ind)}
+a{color:var(--ind)} a:hover{color:var(--ind2)}
+.linkbtn{color:var(--ind)}
+.navlink.on{color:var(--ind)} .navlink::after{background:var(--ind)}
+.cartbtn b{background:var(--ind)}
+.burger{background:var(--ind)}
+.chip{background:var(--ind-pale);color:var(--ind2);border-color:#D9D6F2}
+.tab.on{background:var(--ind);border-color:var(--ind)}
+.progress{background:var(--ind)}
+.pbeam{background:var(--ind)}
+.numcard b,.steps b{color:var(--ind)}
+.dark .numcard b,.steps b{color:var(--lil)}
+.stats strong{color:var(--ind)}
+.card:hover,.numcard:hover,.ia-road li:hover{border-color:var(--ind)}
+.ia-tag{background:var(--ind-pale);color:var(--ind2);border-color:#D9D6F2}
+.ia-tag::before{background:var(--ind)}
+.ia-road li.now::before{background:var(--ind)}
+.ia-road .q,.ia-road li.now .q{color:var(--ind)}
+.ia-teaser{background:linear-gradient(120deg,#1F1F3C 0%,var(--ind) 100%)}
+.panel{background:linear-gradient(135deg,#1F1F3C 0%,var(--ind) 100%)}
+.cta .veil{background:linear-gradient(110deg,rgba(21,21,42,.93),rgba(56,50,165,.82))}
+.checklist li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233832A5' stroke-width='2.2'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")}
+input:focus,select:focus,textarea:focus{border-color:var(--ind);box-shadow:0 0 0 3px rgba(56,50,165,.14)}
+.fab{background:var(--ind)} .fab:hover{background:var(--ind2)}
+.topbar{background:var(--ink)}
+footer.site{background:var(--dark)} footer.site::before{background:var(--ind-clair);opacity:1}
+.intro{background:var(--dark)}
+.logo svg path,.logo svg rect,.logo svg circle{stroke:var(--ind) !important;fill:var(--ind) !important}
+.hero .veil{background:linear-gradient(100deg,rgba(21,21,42,.82) 0%,rgba(21,21,42,.58) 55%,rgba(21,21,42,.40) 100%)}
+.banner .veil{background:linear-gradient(100deg,rgba(21,21,42,.86),rgba(21,21,42,.62))}
