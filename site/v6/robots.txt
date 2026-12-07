@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-geoquantix.html
+Disallow: /paiement.html
+Disallow: /panier
+Disallow: /.netlify/
+
+Sitemap: https://geoquantix.com/sitemap.xml

@@ -1,0 +1,10 @@
+/admin            /admin/index.html     200
+# Quantix Land : adresses courtes vers la page de téléchargement
+/telechargement   /telechargement.html  200
+/download         /telechargement.html  301
+/quantix-land     /telechargement.html  301
+# Fichiers d'installation : servis en https par Netlify depuis l'hébergement LWS
+/dl/*             http://dl.geoquantix.com/quantix-land/:splat  200
+/guide            /guide.html           200
+# Pages du site : toute adresse inconnue ouvre l'application (les vraies pages existent en fichiers)
+/*                /index.html           200
