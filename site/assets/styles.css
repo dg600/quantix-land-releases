@@ -1039,3 +1039,29 @@ footer.site{background:var(--dark)} footer.site::before{background:var(--ind-cla
   .xsvc .xbody i{padding:7px 14px;font-size:13px}
   .xhome .grid{grid-template-columns:1fr 1fr !important;gap:10px !important}
 }
+
+/* ===================== STYLE V5 SUR TOUT LE SITE ===================== */
+:root{--hf:'Bebas Neue','Josefin Sans',sans-serif}
+body,button,input,select,textarea{font-family:'Rubik',Inter,sans-serif}
+h1,h2,.display,.h2,.mega,.mega2,.ia-teaser h3,.stats strong,.numcard b,.steps b,.qlword span,.banner h1{font-family:var(--hf);font-weight:400 !important;letter-spacing:.02em;text-transform:uppercase;line-height:1.02}
+.h2{font-size:clamp(34px,4vw,52px);line-height:1.02}
+.banner h1{font-size:clamp(44px,6vw,80px);line-height:1}
+.mega,.mega2{font-size:clamp(46px,6.4vw,88px);line-height:1}
+.eyebrow{font-family:'Rubik',Inter,sans-serif;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+.btn{border-radius:5px;font-family:'Rubik',Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:600;font-size:13.5px}
+.card,.numcard,.logo-tile,.tile,.domcard,.panel,.ql,.ia-teaser,.mask,.duo figure{border-radius:6px}
+.card{border-color:transparent;box-shadow:0 2px 10px rgba(20,20,60,.09);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,60,.18);border-color:transparent}
+.card h3,.numcard h3,.domcard strong{font-family:'Rubik',Inter,sans-serif;font-weight:600;letter-spacing:0;text-transform:none}
+.card .cat{color:var(--ind);font-family:'Rubik',Inter,sans-serif}
+.section.alt{background:#F5F5FA}
+.section.dark{background:#15152A}
+input,select,textarea{border-radius:5px}
+.chip,.tab{border-radius:5px;font-family:'Rubik',Inter,sans-serif}
+.testband{background:linear-gradient(110deg,#15152A 0%,#3832A5 100%);border-radius:6px;box-shadow:0 10px 30px rgba(20,20,60,.18)}
+.testband:hover{box-shadow:0 20px 44px rgba(56,50,165,.35)}
+.testband::before{display:none}
+.tb-date{color:#3832A5;border-radius:6px}
+.tb-date i{color:#15152A}
+.dd-list a b,.dd-list a:hover b{color:#3832A5}
+.section .grid .xcard{box-shadow:0 2px 12px rgba(20,20,60,.12)}

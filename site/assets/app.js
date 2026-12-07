@@ -31,7 +31,7 @@
   function prodById(id) { return (D.produits.items || []).filter(function (p) { return p.id === id; })[0]; }
   var ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function btn(label, href, cls) { return '<a class="btn ' + (cls || '') + '" href="' + href + '">' + esc(label) + ARROW + '</a>'; }
-  function eyebrow(n, l) { return '<p class="eyebrow">' + esc(n) + ' · ' + esc(l) + '</p>'; }
+  function eyebrow(n, l) { return '<p class="eyebrow">' + esc(l) + '</p>'; }
   function h2(t) { return '<h2 class="h2 reveal">' + esc(t) + '</h2>'; }
   function headrow(left, right) { return '<div class="headrow"><div>' + left + '</div>' + (right || '') + '</div>'; }
   function section(inner, alt) { return '<section class="section' + (alt ? ' alt' : '') + '"><div class="container stack">' + inner + '</div></section>'; }
@@ -56,7 +56,7 @@
   // ---------- cartes
   function domCard(d, tall) {
     var href = d.page ? '#/' + d.page : '#/services/' + d.id;
-    return '<a class="domcard' + (tall ? ' tall' : '') + '" href="' + href + '"><img src="' + esc(d.image) + '" alt=""><span class="t"><strong>' + esc(d.titre) + '</strong><small>' + esc(d.resume) + '</small><em>Découvrir →</em></span></a>';
+    return '<a class="xcard xsvc" href="' + href + '"><span class="ximg"><img src="' + esc(d.image) + '" alt="" loading="lazy"></span><span class="xbody"><strong>' + esc(d.titre) + '</strong><small>' + esc(d.resume) + '</small><i>Découvrir</i></span></a>';
   }
   function prodCard(p) {
     return '<article class="card"><a class="media" href="#/produit/' + esc(p.id) + '"><img src="' + esc(p.image) + '" alt="' + esc(p.nom) + '" loading="lazy"></a><div class="body">' +
@@ -80,8 +80,8 @@
     }).join('') + '</div>';
   }
   var IA_SVG = '<svg class="float ia-art" width="100%" viewBox="0 0 360 300" style="max-width:420px" role="img" aria-label="Quantix IA, réseau neuronal sur une parcelle">' +
-    '<defs><linearGradient id="iag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4794A"/><stop offset="1" stop-color="#DCCDB7"/></linearGradient>' +
-    '<radialGradient id="iah" cx="50%" cy="42%" r="54%"><stop offset="0" stop-color="#A4794A" stop-opacity=".55"/><stop offset="1" stop-color="#A4794A" stop-opacity="0"/></radialGradient></defs>' +
+    '<defs><linearGradient id="iag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F67D6"/><stop offset="1" stop-color="#C3BDF0"/></linearGradient>' +
+    '<radialGradient id="iah" cx="50%" cy="42%" r="54%"><stop offset="0" stop-color="#6F67D6" stop-opacity=".55"/><stop offset="1" stop-color="#6F67D6" stop-opacity="0"/></radialGradient></defs>' +
     '<circle cx="180" cy="132" r="128" fill="url(#iah)"/>' +
     '<g fill="none" stroke="#CFCCC6" stroke-opacity=".30" stroke-width="1.4"><path d="M64 236l76-44 72 26 84-48"/><path d="M64 236V150l76-44 72 26 84-48v86"/><path d="M140 192v-86M212 218v-86"/></g>' +
     '<g stroke="url(#iag)" stroke-width="1.6" fill="none" opacity=".85">' +
@@ -90,7 +90,7 @@
     '<circle class="pulse" cx="180" cy="60" r="9" fill="url(#iag)"/><circle class="pulse p2" cx="180" cy="132" r="13" fill="url(#iag)"/>' +
     '<g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#B9B6B0" letter-spacing="2">' +
     '<text x="30" y="276">ACD</text><text x="104" y="276">TF</text><text x="166" y="276">BORNAGE</text><text x="272" y="276">LEVÉ</text></g>' +
-    '<g stroke="#A4794A" stroke-width="1.2" opacity=".55"><path d="M24 264h312"/></g></svg>';
+    '<g stroke="#6F67D6" stroke-width="1.2" opacity=".55"><path d="M24 264h312"/></g></svg>';
   var QL_SVG = '<svg class="float" width="100%" viewBox="0 0 360 240" style="max-width:460px" role="img" aria-label="Plan de lotissement dans Quantix Land"><rect x="4" y="4" width="352" height="232" rx="16" fill="#1E4777"/><rect x="4" y="4" width="352" height="32" rx="16" fill="#3B32A8"/>' +
     '<g fill="none" stroke="#CFCCC6" stroke-width="2"><path d="M30 60h90v60H30zM120 60h90v60h-90zM210 60h90v60h-90zM30 140h90v70H30zM120 140h90v70h-90zM210 140h90v70h-90z"/></g><path class="lot" d="M120 140h90v70h-90z" fill="#fff" opacity=".9"/><path d="M30 130h300" stroke="#fff" stroke-width="6" opacity=".3"/></svg>';
 
